@@ -1,0 +1,612 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model academic_assessments {
+  id                BigInt    @id @default(autoincrement())
+  student_id        BigInt
+  subject_id        BigInt
+  semester_id       BigInt
+  assessment_type   String    @db.VarChar(30)
+  assessment_name   String    @db.VarChar(100)
+  max_marks         Decimal   @db.Decimal(5, 2)
+  obtained_marks    Decimal   @db.Decimal(5, 2)
+  is_passed         Boolean   @default(true)
+  recorded_at       DateTime  @default(now()) @db.Timestamp(0)
+  submission_status String?   @default("SUBMITTED") @db.VarChar(30)
+  submission_date   DateTime? @db.Date
+  remarks           String?   @db.VarChar(255)
+  subjects          subjects  @relation(fields: [subject_id], references: [id], onUpdate: Restrict, map: "FKjybpe8s78shmkpodqakphj0j6")
+  semesters         semesters @relation(fields: [semester_id], references: [id], onUpdate: Restrict, map: "FKqba93bxmxc989elm9rf6c3i0x")
+  students          students  @relation(fields: [student_id], references: [id], onUpdate: Restrict, map: "FKsaf64ns7w384bfp7pwvhl8eve")
+
+  @@index([semester_id], map: "fk_assess_semester")
+  @@index([subject_id], map: "fk_assess_subject")
+  @@index([student_id], map: "idx_assess_student")
+  @@index([assessment_type], map: "idx_assess_type")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model attendance_records {
+  id                    BigInt    @id @default(autoincrement())
+  student_id            BigInt
+  subject_id            BigInt
+  semester_id           BigInt
+  total_lectures        Int
+  attended_lectures     Int
+  attendance_percentage Decimal   @db.Decimal(5, 2)
+  record_month          String    @db.VarChar(20)
+  recorded_at           DateTime  @default(now()) @db.Timestamp(0)
+  subjects              subjects  @relation(fields: [subject_id], references: [id], onUpdate: Restrict, map: "FK3ol5kaghergycfevam7fwxqla")
+  semesters             semesters @relation(fields: [semester_id], references: [id], onUpdate: Restrict, map: "FK4c11dca6ocoj0guyf7mo72g2l")
+  students              students  @relation(fields: [student_id], references: [id], onUpdate: Restrict, map: "FKb5ijilkgrgx66qn66iajdkyb9")
+
+  @@unique([student_id, subject_id, semester_id, record_month], map: "uq_student_subject_semester_month")
+  @@index([semester_id], map: "fk_att_semester")
+  @@index([attendance_percentage], map: "idx_att_percentage")
+  @@index([student_id], map: "idx_att_student")
+  @@index([subject_id], map: "idx_att_subject")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model audit_logs {
+  id          BigInt   @id @default(autoincrement())
+  user_id     BigInt?
+  action      String   @db.VarChar(100)
+  entity_name String   @db.VarChar(50)
+  entity_id   String?  @db.VarChar(50)
+  ip_address  String?  @db.VarChar(50)
+  details     String?  @db.Text
+  timestamp   DateTime @default(now()) @db.Timestamp(0)
+  users       users?   @relation(fields: [user_id], references: [id], map: "fk_audit_user")
+
+  @@index([action], map: "idx_audit_action")
+  @@index([timestamp], map: "idx_audit_timestamp")
+  @@index([user_id], map: "idx_audit_user")
+}
+
+model backlog_records {
+  id             BigInt    @id @default(autoincrement())
+  student_id     BigInt
+  subject_id     BigInt
+  semester_id    BigInt
+  backlog_status String    @default("PENDING") @db.VarChar(30)
+  exam_session   String    @db.VarChar(50)
+  attempts_count Int       @default(1)
+  cleared_date   DateTime? @db.Date
+  remarks        String?   @db.VarChar(255)
+  created_at     DateTime  @default(now()) @db.Timestamp(0)
+  updated_at     DateTime  @default(now()) @db.Timestamp(0)
+  subjects       subjects  @relation(fields: [subject_id], references: [id], onUpdate: Restrict, map: "FK9f392wsqnyr1g5s7iqfirf48q")
+  students       students  @relation(fields: [student_id], references: [id], onUpdate: Restrict, map: "FKe4cshyi35a2u05dih6a7lq2go")
+  semesters      semesters @relation(fields: [semester_id], references: [id], onUpdate: Restrict, map: "FKsfbn5t9rd2lh3lfxbvr8p8qq1")
+
+  @@index([semester_id], map: "idx_backlog_semester")
+  @@index([student_id], map: "idx_backlog_student")
+  @@index([subject_id], map: "idx_backlog_subject")
+}
+
+model classroom_attendance_sessions {
+  id                          BigInt                        @id @default(autoincrement())
+  attendance_method           String                        @db.VarChar(32)
+  created_at                  DateTime?                     @db.DateTime(6)
+  duration_minutes            Int
+  end_time                    DateTime                      @db.DateTime(6)
+  latitude                    Float?
+  longitude                   Float?
+  notes                       String?                       @db.VarChar(500)
+  radius_meters               Int?
+  session_code                String                        @unique(map: "UK_q646u4hhljipdwxjowy0g7oyu") @db.VarChar(32)
+  session_date                DateTime                      @db.Date
+  session_slot                String                        @db.VarChar(64)
+  start_time                  DateTime                      @db.DateTime(6)
+  status                      String                        @db.VarChar(20)
+  updated_at                  DateTime?                     @db.DateTime(6)
+  course_id                   BigInt
+  division_id                 BigInt
+  faculty_id                  BigInt
+  semester_id                 BigInt
+  subject_id                  BigInt
+  lecture_number              Int?
+  room                        String?                       @db.VarChar(100)
+  courses                     courses                       @relation(fields: [course_id], references: [id], onUpdate: Restrict, map: "FK1jynxamolydrk5s9gt63t05ug")
+  subjects                    subjects                      @relation(fields: [subject_id], references: [id], onUpdate: Restrict, map: "FKd6c9r3qm39g445a89wn1u24xc")
+  divisions                   divisions                     @relation(fields: [division_id], references: [id], onUpdate: Restrict, map: "FKf5fbv18a9lpxximvmx2w5pgf2")
+  semesters                   semesters                     @relation(fields: [semester_id], references: [id], onUpdate: Restrict, map: "FKq2q6mfjh3wre4f4u72dsqb7py")
+  users                       users                         @relation(fields: [faculty_id], references: [id], onUpdate: Restrict, map: "FKqwrolgwtbbuvggmku5iisalnn")
+  student_attendance_sessions student_attendance_sessions[]
+
+  @@index([course_id], map: "FK1jynxamolydrk5s9gt63t05ug")
+  @@index([subject_id], map: "FKd6c9r3qm39g445a89wn1u24xc")
+  @@index([semester_id], map: "FKq2q6mfjh3wre4f4u72dsqb7py")
+  @@index([session_code], map: "idx_cas_code")
+  @@index([division_id, subject_id], map: "idx_cas_division_subject")
+  @@index([faculty_id], map: "idx_cas_faculty")
+  @@index([status], map: "idx_cas_status")
+}
+
+model course_notes {
+  id               BigInt    @id @default(autoincrement())
+  content_type     String    @default("application/pdf") @db.VarChar(100)
+  description      String?   @db.VarChar(1000)
+  file_name        String    @db.VarChar(255)
+  file_size        BigInt
+  stored_file_name String    @db.VarChar(255)
+  title            String    @db.VarChar(200)
+  uploaded_at      DateTime? @db.DateTime(6)
+  course_id        BigInt
+  division_id      BigInt
+  faculty_id       BigInt
+  semester_id      BigInt
+  subject_id       BigInt
+  semesters        semesters @relation(fields: [semester_id], references: [id], onUpdate: Restrict, map: "FK79gb9alukt5kmedjkxfnlyrnu")
+  subjects         subjects  @relation(fields: [subject_id], references: [id], onUpdate: Restrict, map: "FK9dff3b0hqnbt4gw5aaf5rerp6")
+  users            users     @relation(fields: [faculty_id], references: [id], onUpdate: Restrict, map: "FKarf8wknoks0is60pflcjd3uw6")
+  divisions        divisions @relation(fields: [division_id], references: [id], onUpdate: Restrict, map: "FKg5eu4pwjah6yuqxwxh3k5adn1")
+  courses          courses   @relation(fields: [course_id], references: [id], onUpdate: Restrict, map: "FKpow6yhy66oiwhum6p5chh1l0c")
+
+  @@index([semester_id], map: "FK79gb9alukt5kmedjkxfnlyrnu")
+  @@index([division_id], map: "FKg5eu4pwjah6yuqxwxh3k5adn1")
+  @@index([faculty_id], map: "idx_cn_faculty")
+  @@index([course_id, semester_id], map: "idx_cn_semester_course")
+  @@index([subject_id], map: "idx_cn_subject")
+}
+
+model courses {
+  id                            BigInt                          @id @default(autoincrement())
+  department_id                 BigInt
+  course_code                   String                          @unique(map: "UK_p02ts69sh53ptd62m3c67v0") @db.VarChar(20)
+  course_name                   String                          @db.VarChar(100)
+  total_semesters               Int                             @default(8)
+  created_at                    DateTime                        @default(now()) @db.Timestamp(0)
+  updated_at                    DateTime                        @default(now()) @db.Timestamp(0)
+  classroom_attendance_sessions classroom_attendance_sessions[]
+  course_notes                  course_notes[]
+  departments                   departments                     @relation(fields: [department_id], references: [id], onUpdate: Restrict, map: "FKsv2mdywju86wq12x4did4xd78")
+  faculty_assignments           faculty_assignments[]
+  faculty_subject_assignments   faculty_subject_assignments[]
+  semesters                     semesters[]
+  students                      students[]
+  syllabuses                    syllabuses[]
+
+  @@index([department_id], map: "idx_courses_dept")
+}
+
+model departments {
+  id                          BigInt                        @id @default(autoincrement())
+  code                        String                        @unique(map: "UK_l7tivi5261wxdnvo6cct9gg6t") @db.VarChar(20)
+  name                        String                        @db.VarChar(100)
+  description                 String?                       @db.VarChar(255)
+  created_at                  DateTime                      @default(now()) @db.Timestamp(0)
+  updated_at                  DateTime                      @default(now()) @db.Timestamp(0)
+  courses                     courses[]
+  faculty_assignments         faculty_assignments[]
+  faculty_subject_assignments faculty_subject_assignments[]
+  students                    students[]
+}
+
+model divisions {
+  id                            BigInt                          @id @default(autoincrement())
+  semester_id                   BigInt
+  division_name                 String                          @db.VarChar(20)
+  room_number                   String?                         @db.VarChar(50)
+  created_at                    DateTime                        @default(now()) @db.Timestamp(0)
+  updated_at                    DateTime                        @default(now()) @db.Timestamp(0)
+  classroom_attendance_sessions classroom_attendance_sessions[]
+  course_notes                  course_notes[]
+  semesters                     semesters                       @relation(fields: [semester_id], references: [id], onUpdate: Restrict, map: "FKpw302qt2pghynp9yalikb8q50")
+  faculty_assignments           faculty_assignments[]
+  faculty_subject_assignments   faculty_subject_assignments[]
+  student_attendance_sessions   student_attendance_sessions[]
+  students                      students[]
+
+  @@unique([semester_id, division_name], map: "uq_semester_division")
+  @@index([semester_id], map: "idx_divisions_semester")
+}
+
+model faculty_assignments {
+  id                BigInt      @id @default(autoincrement())
+  created_at        DateTime?   @db.DateTime(6)
+  designation       String?     @db.VarChar(100)
+  faculty_id_number String      @db.VarChar(50)
+  updated_at        DateTime?   @db.DateTime(6)
+  course_id         BigInt
+  department_id     BigInt
+  division_id       BigInt
+  faculty_id        BigInt
+  semester_id       BigInt?
+  users             users       @relation(fields: [faculty_id], references: [id], onUpdate: Restrict, map: "FK2mgoqrdx99bm23uhqhp65k561")
+  semesters         semesters?  @relation(fields: [semester_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK5k15cjy3cejksacf77sada3yy")
+  divisions         divisions   @relation(fields: [division_id], references: [id], onUpdate: Restrict, map: "FKbs7oo3d6daop4th718gymanqr")
+  courses           courses     @relation(fields: [course_id], references: [id], onUpdate: Restrict, map: "FKk5n41mki29lsu4cnm7rml1mdv")
+  departments       departments @relation(fields: [department_id], references: [id], onUpdate: Restrict, map: "FKqj5vylow5jje6k0njl076u8n9")
+
+  @@unique([faculty_id, division_id], map: "uq_faculty_division")
+  @@index([semester_id], map: "FK5k15cjy3cejksacf77sada3yy")
+  @@index([division_id], map: "FKbs7oo3d6daop4th718gymanqr")
+  @@index([course_id], map: "FKk5n41mki29lsu4cnm7rml1mdv")
+  @@index([department_id], map: "FKqj5vylow5jje6k0njl076u8n9")
+}
+
+model faculty_subject_assignments {
+  id                BigInt      @id @default(autoincrement())
+  academic_year     String?     @default("2026-2027") @db.VarChar(30)
+  created_at        DateTime?   @db.DateTime(6)
+  faculty_id_number String      @db.VarChar(50)
+  course_id         BigInt
+  department_id     BigInt
+  division_id       BigInt
+  faculty_id        BigInt
+  semester_id       BigInt
+  subject_id        BigInt
+  subjects          subjects    @relation(fields: [subject_id], references: [id], onUpdate: Restrict, map: "FK2k8o2mijo595s2t7hdnw02out")
+  courses           courses     @relation(fields: [course_id], references: [id], onUpdate: Restrict, map: "FK6qvav9c91uv30jajtsqvvp2q8")
+  semesters         semesters   @relation(fields: [semester_id], references: [id], onUpdate: Restrict, map: "FKo4hnuxoqmic0ebkav2krtc0yb")
+  users             users       @relation(fields: [faculty_id], references: [id], onUpdate: Restrict, map: "FKrdkm57qnr11m328wh3g70i0lk")
+  departments       departments @relation(fields: [department_id], references: [id], onUpdate: Restrict, map: "FKrx8dbykcdupcjdtdyrt0u87ep")
+  divisions         divisions   @relation(fields: [division_id], references: [id], onUpdate: Restrict, map: "FKsmkp9nsips0ugdnjh2jwk64ky")
+
+  @@unique([faculty_id, division_id, subject_id], map: "uq_faculty_division_subject")
+  @@index([course_id], map: "FK_fsa_course")
+  @@index([department_id], map: "FK_fsa_dept")
+  @@index([division_id], map: "FK_fsa_div")
+  @@index([semester_id], map: "FK_fsa_sem")
+  @@index([subject_id], map: "FK_fsa_subj")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model interventions {
+  id                 BigInt          @id @default(autoincrement())
+  student_id         BigInt
+  faculty_id         BigInt
+  prediction_id      BigInt?
+  intervention_type  String          @db.VarChar(50)
+  title              String?         @db.VarChar(200)
+  action_plan        String          @db.Text
+  scheduled_date     DateTime        @db.Date
+  conducted_date     DateTime?       @db.Date
+  follow_up_date     DateTime?       @db.Date
+  status             String          @default("SCHEDULED") @db.VarChar(30)
+  improvement_status String          @default("PENDING_EVALUATION") @db.VarChar(50)
+  faculty_remarks    String?         @db.Text
+  created_at         DateTime        @default(now()) @db.Timestamp(0)
+  updated_at         DateTime        @default(now()) @db.Timestamp(0)
+  users              users           @relation(fields: [faculty_id], references: [id], onUpdate: Restrict, map: "FK58xwh67q3fks9c5inif08b9ay")
+  ml_predictions     ml_predictions? @relation(fields: [prediction_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK6i7s12oum7exq80p5sv38xg4o")
+  students           students        @relation(fields: [student_id], references: [id], onUpdate: Restrict, map: "FKp2a1m9l95ma7h86tl7kv82l75")
+
+  @@index([prediction_id], map: "fk_intv_prediction")
+  @@index([faculty_id], map: "idx_intv_faculty")
+  @@index([improvement_status], map: "idx_intv_improvement")
+  @@index([status], map: "idx_intv_status")
+  @@index([student_id], map: "idx_intv_student")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model ml_predictions {
+  id                      BigInt            @id @default(autoincrement())
+  student_id              BigInt
+  prediction_date         DateTime          @default(now()) @db.Timestamp(0)
+  dropout_probability     Decimal           @db.Decimal(5, 4)
+  risk_category           String            @db.VarChar(20)
+  model_version           String            @db.VarChar(50)
+  prediction_status       String            @default("ACTIVE") @db.VarChar(30)
+  feature_importance_json String?           @db.Text
+  notes                   String?           @db.Text
+  interventions           interventions[]
+  students                students          @relation(fields: [student_id], references: [id], onUpdate: Restrict, map: "FKs55g3x6rr62emuqleq8e6wtj1")
+  recommendations         recommendations[]
+
+  @@index([prediction_date], map: "idx_mlp_date")
+  @@index([risk_category], map: "idx_mlp_risk")
+  @@index([student_id], map: "idx_mlp_student")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model notifications {
+  id                                      BigInt   @id @default(autoincrement())
+  recipient_id                            BigInt
+  sender_id                               BigInt?
+  notification_type                       String   @db.VarChar(50)
+  title                                   String   @db.VarChar(200)
+  message                                 String   @db.Text
+  is_read                                 Boolean  @default(false)
+  reference_id                            BigInt?
+  created_at                              DateTime @default(now()) @db.Timestamp(0)
+  users_notifications_recipient_idTousers users    @relation("notifications_recipient_idTousers", fields: [recipient_id], references: [id], onDelete: Cascade, map: "fk_notif_recipient")
+  users_notifications_sender_idTousers    users?   @relation("notifications_sender_idTousers", fields: [sender_id], references: [id], map: "fk_notif_sender")
+
+  @@index([sender_id], map: "fk_notif_sender")
+  @@index([is_read], map: "idx_notif_read")
+  @@index([recipient_id], map: "idx_notif_recipient")
+  @@index([notification_type], map: "idx_notif_type")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model recommendations {
+  id                  BigInt          @id @default(autoincrement())
+  student_id          BigInt
+  prediction_id       BigInt?
+  recommendation_type String          @db.VarChar(50)
+  title               String          @db.VarChar(200)
+  description         String          @db.Text
+  status              String          @default("PENDING") @db.VarChar(30)
+  generated_at        DateTime        @default(now()) @db.Timestamp(0)
+  ml_predictions      ml_predictions? @relation(fields: [prediction_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FKr3bw69xad3rs2wgl47ut3ussr")
+  students            students        @relation(fields: [student_id], references: [id], onUpdate: Restrict, map: "FKtr9mw352l703fwmqpumviyti0")
+
+  @@index([prediction_id], map: "fk_rec_prediction")
+  @@index([status], map: "idx_rec_status")
+  @@index([student_id], map: "idx_rec_student")
+  @@index([recommendation_type], map: "idx_rec_type")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model roles {
+  id          BigInt   @id @default(autoincrement())
+  name        String   @unique(map: "UK_ofx66keruapi6vyqpv6f2or37") @db.VarChar(30)
+  description String?  @db.VarChar(255)
+  created_at  DateTime @default(now()) @db.Timestamp(0)
+  users       users[]
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model semester_results {
+  id                   BigInt    @id @default(autoincrement())
+  student_id           BigInt
+  semester_id          BigInt
+  sgpa                 Decimal   @db.Decimal(4, 2)
+  cgpa                 Decimal   @db.Decimal(4, 2)
+  total_credits_earned Int
+  backlogs_count       Int       @default(0)
+  backlog_subjects     String?   @db.Text
+  result_status        String    @default("PASS") @db.VarChar(20)
+  declared_date        DateTime? @db.Date
+  created_at           DateTime  @default(now()) @db.Timestamp(0)
+  students             students  @relation(fields: [student_id], references: [id], onUpdate: Restrict, map: "FK6a9oou4vuusnv85xqoauqanb2")
+  semesters            semesters @relation(fields: [semester_id], references: [id], onUpdate: Restrict, map: "FKior0sc7qsj0fd76m5lne84ocl")
+
+  @@unique([student_id, semester_id], map: "uq_student_semester_result")
+  @@index([semester_id], map: "fk_semres_semester")
+  @@index([backlogs_count], map: "idx_semres_backlogs")
+  @@index([cgpa], map: "idx_semres_cgpa")
+  @@index([student_id], map: "idx_semres_student")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model semesters {
+  id                            BigInt                          @id @default(autoincrement())
+  course_id                     BigInt
+  semester_number               Int
+  academic_year                 String                          @db.VarChar(20)
+  term                          String                          @default("ODD") @db.VarChar(10)
+  created_at                    DateTime                        @default(now()) @db.Timestamp(0)
+  updated_at                    DateTime                        @default(now()) @db.Timestamp(0)
+  academic_assessments          academic_assessments[]
+  attendance_records            attendance_records[]
+  backlog_records               backlog_records[]
+  classroom_attendance_sessions classroom_attendance_sessions[]
+  course_notes                  course_notes[]
+  divisions                     divisions[]
+  faculty_assignments           faculty_assignments[]
+  faculty_subject_assignments   faculty_subject_assignments[]
+  semester_results              semester_results[]
+  courses                       courses                         @relation(fields: [course_id], references: [id], onUpdate: Restrict, map: "FKg8w0qrl65vpckenefyytsbsbd")
+  student_attendance_sessions   student_attendance_sessions[]
+  students                      students[]
+  subjects                      subjects[]
+  syllabuses                    syllabuses[]
+
+  @@unique([course_id, semester_number, academic_year], map: "uq_course_semester_year")
+  @@index([course_id], map: "idx_semesters_course")
+}
+
+model student_attendance_sessions {
+  id                                                  BigInt                         @id @default(autoincrement())
+  attendance_date                                     DateTime                       @db.Date
+  recorded_at                                         DateTime?                      @db.DateTime(6)
+  remarks                                             String?                        @db.VarChar(255)
+  session_slot                                        String                         @db.VarChar(50)
+  status                                              String                         @db.VarChar(20)
+  division_id                                         BigInt
+  faculty_id                                          BigInt
+  semester_id                                         BigInt
+  student_id                                          BigInt
+  subject_id                                          BigInt
+  attendance_method                                   String?                        @db.VarChar(32)
+  audit_reason                                        String?                        @db.VarChar(255)
+  audited_at                                          DateTime?                      @db.DateTime(6)
+  distance_meters                                     Float?
+  gps_accuracy                                        Float?
+  previous_status                                     String?                        @db.VarChar(20)
+  verification_status                                 String?                        @db.VarChar(32)
+  audited_by                                          BigInt?
+  classroom_session_id                                BigInt?
+  users_student_attendance_sessions_audited_byTousers users?                         @relation("student_attendance_sessions_audited_byTousers", fields: [audited_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK5upjqy4nrkhitrp9xvax2d983")
+  semesters                                           semesters                      @relation(fields: [semester_id], references: [id], onUpdate: Restrict, map: "FK6gewrh927wpgidet7gcee7j2s")
+  classroom_attendance_sessions                       classroom_attendance_sessions? @relation(fields: [classroom_session_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK94fp0f1b6bfqhhi4vqr80pk1q")
+  users_student_attendance_sessions_faculty_idTousers users                          @relation("student_attendance_sessions_faculty_idTousers", fields: [faculty_id], references: [id], onUpdate: Restrict, map: "FKd40iaotw3j11md29gi4ktdq15")
+  subjects                                            subjects                       @relation(fields: [subject_id], references: [id], onUpdate: Restrict, map: "FKlhoaaci1u8p6vax4p8x2updln")
+  students                                            students                       @relation(fields: [student_id], references: [id], onUpdate: Restrict, map: "FKm3kbu568hyb55et81ko84es1o")
+  divisions                                           divisions                      @relation(fields: [division_id], references: [id], onUpdate: Restrict, map: "FKqln53evr8rbg946xje8ymdm1u")
+
+  @@unique([student_id, subject_id, attendance_date, session_slot], map: "uq_student_subject_date_slot")
+  @@index([audited_by], map: "FK5upjqy4nrkhitrp9xvax2d983")
+  @@index([semester_id], map: "FK6gewrh927wpgidet7gcee7j2s")
+  @@index([classroom_session_id], map: "FK94fp0f1b6bfqhhi4vqr80pk1q")
+  @@index([faculty_id], map: "FKd40iaotw3j11md29gi4ktdq15")
+  @@index([division_id], map: "FKqln53evr8rbg946xje8ymdm1u")
+  @@index([attendance_date, session_slot], map: "idx_att_date_slot")
+  @@index([student_id, attendance_date], map: "idx_att_student_date")
+  @@index([subject_id, division_id], map: "idx_att_subject_div")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model students {
+  id                            BigInt                        @id @default(autoincrement())
+  user_id                       BigInt?                       @unique(map: "UK_g4fwvutq09fjdlb4bb0byp7t")
+  enrollment_number             String                        @unique(map: "UK_bvli2c86kppxltwfx6qjd8klw") @db.VarChar(50)
+  roll_number                   String                        @db.VarChar(30)
+  department_id                 BigInt
+  course_id                     BigInt
+  current_semester_id           BigInt
+  division_id                   BigInt
+  first_name                    String                        @db.VarChar(50)
+  last_name                     String                        @db.VarChar(50)
+  gender                        String                        @db.VarChar(15)
+  date_of_birth                 DateTime?                     @db.Date
+  admission_date                DateTime                      @db.Date
+  contact_number                String?                       @db.VarChar(20)
+  address                       String?                       @db.Text
+  tenth_percentage              Decimal?                      @db.Decimal(5, 2)
+  twelfth_percentage            Decimal?                      @db.Decimal(5, 2)
+  father_education              String?                       @db.VarChar(100)
+  mother_education              String?                       @db.VarChar(100)
+  father_occupation             String?                       @db.VarChar(100)
+  mother_occupation             String?                       @db.VarChar(100)
+  family_annual_income          Decimal?                      @db.Decimal(12, 2)
+  distance_from_college_km      Decimal?                      @db.Decimal(5, 2)
+  fee_status                    String                        @default("PAID") @db.VarChar(20)
+  fee_pending_amount            Decimal                       @default(0.00) @db.Decimal(10, 2)
+  extracurricular_participation String?                       @db.VarChar(255)
+  created_at                    DateTime                      @default(now()) @db.Timestamp(0)
+  updated_at                    DateTime                      @default(now()) @db.Timestamp(0)
+  academic_assessments          academic_assessments[]
+  attendance_records            attendance_records[]
+  backlog_records               backlog_records[]
+  interventions                 interventions[]
+  ml_predictions                ml_predictions[]
+  recommendations               recommendations[]
+  semester_results              semester_results[]
+  student_attendance_sessions   student_attendance_sessions[]
+  divisions                     divisions                     @relation(fields: [division_id], references: [id], onUpdate: Restrict, map: "FK1ntxg735xgkladah9g3ablij2")
+  courses                       courses                       @relation(fields: [course_id], references: [id], onUpdate: Restrict, map: "FK6jiqckumc6tm0h9otqbtqhgnr")
+  departments                   departments                   @relation(fields: [department_id], references: [id], onUpdate: Restrict, map: "FKalgc33nsolpmegw14o3h6g6rr")
+  users                         users?                        @relation(fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FKdt1cjx5ve5bdabmuuf3ibrwaq")
+  semesters                     semesters                     @relation(fields: [current_semester_id], references: [id], onUpdate: Restrict, map: "FKrmv2t2u8eqkw9krx0tmogghio")
+
+  @@index([course_id], map: "idx_students_course")
+  @@index([department_id], map: "idx_students_dept")
+  @@index([division_id], map: "idx_students_div")
+  @@index([fee_status], map: "idx_students_fee_status")
+  @@index([current_semester_id], map: "idx_students_sem")
+}
+
+model subjects {
+  id                            BigInt                          @id @default(autoincrement())
+  semester_id                   BigInt
+  subject_code                  String                          @db.VarChar(30)
+  subject_name                  String                          @db.VarChar(150)
+  credits                       Int                             @default(3)
+  category                      String?                         @default("Major") @db.VarChar(60)
+  elective_group                String?                         @db.VarChar(60)
+  is_practical                  Boolean                         @default(false)
+  created_at                    DateTime                        @default(now()) @db.Timestamp(0)
+  updated_at                    DateTime                        @default(now()) @db.Timestamp(0)
+  academic_assessments          academic_assessments[]
+  attendance_records            attendance_records[]
+  backlog_records               backlog_records[]
+  classroom_attendance_sessions classroom_attendance_sessions[]
+  course_notes                  course_notes[]
+  faculty_subject_assignments   faculty_subject_assignments[]
+  student_attendance_sessions   student_attendance_sessions[]
+  semesters                     semesters                       @relation(fields: [semester_id], references: [id], onUpdate: Restrict, map: "FK3hrxtqye5kwc2fx3q9ekjrqxm")
+  syllabuses                    syllabuses?
+
+  @@unique([semester_id, subject_code], map: "uq_semester_subject_code")
+  @@index([semester_id], map: "idx_subjects_sem")
+}
+
+model syllabus_topics {
+  id             BigInt         @id @default(autoincrement())
+  unit_id        BigInt
+  topic_title    String         @db.VarChar(200)
+  description    String?        @db.Text
+  display_order  Int?           @default(1)
+  created_at     DateTime       @default(now()) @db.Timestamp(0)
+  updated_at     DateTime       @default(now()) @db.Timestamp(0)
+  syllabus_units syllabus_units @relation(fields: [unit_id], references: [id], onUpdate: Restrict, map: "FKaplptkftwtgo7nfesyxulpu7g")
+
+  @@index([unit_id], map: "FKaplptkftwtgo7nfesyxulpu7g")
+}
+
+model syllabus_units {
+  id              BigInt            @id @default(autoincrement())
+  syllabus_id     BigInt
+  unit_number     Int
+  unit_title      String            @db.VarChar(200)
+  description     String?           @db.Text
+  hours           Int?              @default(0)
+  display_order   Int?              @default(1)
+  created_at      DateTime          @default(now()) @db.Timestamp(0)
+  updated_at      DateTime          @default(now()) @db.Timestamp(0)
+  syllabus_topics syllabus_topics[]
+  syllabuses      syllabuses        @relation(fields: [syllabus_id], references: [id], onUpdate: Restrict, map: "FKjwhj57k5hv7sqyh3ce2whh4h9")
+
+  @@index([syllabus_id], map: "FKjwhj57k5hv7sqyh3ce2whh4h9")
+}
+
+model syllabuses {
+  id             BigInt           @id @default(autoincrement())
+  subject_id     BigInt           @unique(map: "UK_lbe0gt6kfir41bcticgk6ukbb")
+  semester_id    BigInt
+  course_id      BigInt
+  title          String           @db.VarChar(200)
+  description    String?          @db.Text
+  academic_year  String?          @default("2026-2027") @db.VarChar(20)
+  version        String?          @default("1.0") @db.VarChar(20)
+  status         String?          @default("ACTIVE") @db.VarChar(20)
+  document_url   String?          @db.VarChar(255)
+  created_at     DateTime         @default(now()) @db.Timestamp(0)
+  updated_at     DateTime         @default(now()) @db.Timestamp(0)
+  syllabus_units syllabus_units[]
+  semesters      semesters        @relation(fields: [semester_id], references: [id], onUpdate: Restrict, map: "FK2lrbxwrdxyj55yagxtdk27ue7")
+  subjects       subjects         @relation(fields: [subject_id], references: [id], onUpdate: Restrict, map: "FKaw35yeyy0s5brjcg5k833s21r")
+  courses        courses          @relation(fields: [course_id], references: [id], onUpdate: Restrict, map: "FKl1lrt2t5wtuggruu5q99qr17x")
+
+  @@index([semester_id], map: "FK2lrbxwrdxyj55yagxtdk27ue7")
+  @@index([course_id], map: "FKl1lrt2t5wtuggruu5q99qr17x")
+}
+
+model system_initialization_log {
+  id             BigInt   @id @default(autoincrement())
+  component      String   @db.VarChar(50)
+  message        String   @db.VarChar(255)
+  initialized_at DateTime @default(now()) @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model users {
+  id                                                                        BigInt                          @id @default(autoincrement())
+  username                                                                  String                          @unique(map: "UK_r43af9ap4edm43mmtq01oddj6") @db.VarChar(50)
+  email                                                                     String                          @unique(map: "UK_6dotkott2kjsp8vw4d0m25fb7") @db.VarChar(100)
+  password_hash                                                             String                          @db.VarChar(255)
+  full_name                                                                 String                          @db.VarChar(100)
+  phone_number                                                              String?                         @db.VarChar(20)
+  role_id                                                                   BigInt
+  status                                                                    String                          @default("ACTIVE") @db.VarChar(20)
+  last_login                                                                DateTime?                       @db.DateTime(0)
+  created_at                                                                DateTime                        @default(now()) @db.Timestamp(0)
+  updated_at                                                                DateTime                        @default(now()) @db.Timestamp(0)
+  audit_logs                                                                audit_logs[]
+  classroom_attendance_sessions                                             classroom_attendance_sessions[]
+  course_notes                                                              course_notes[]
+  faculty_assignments                                                       faculty_assignments[]
+  faculty_subject_assignments                                               faculty_subject_assignments[]
+  interventions                                                             interventions[]
+  notifications_notifications_recipient_idTousers                           notifications[]                 @relation("notifications_recipient_idTousers")
+  notifications_notifications_sender_idTousers                              notifications[]                 @relation("notifications_sender_idTousers")
+  student_attendance_sessions_student_attendance_sessions_audited_byTousers student_attendance_sessions[]   @relation("student_attendance_sessions_audited_byTousers")
+  student_attendance_sessions_student_attendance_sessions_faculty_idTousers student_attendance_sessions[]   @relation("student_attendance_sessions_faculty_idTousers")
+  students                                                                  students?
+  roles                                                                     roles                           @relation(fields: [role_id], references: [id], onUpdate: Restrict, map: "FKp56c1712k691lhsyewcssf40f")
+
+  @@index([role_id], map: "idx_users_role")
+  @@index([status], map: "idx_users_status")
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "com.edps.app",
+  "appName": "EDPS",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http"
+  }
+}

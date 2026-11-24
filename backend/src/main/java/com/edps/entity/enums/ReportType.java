@@ -1,0 +1,10 @@
+package com.edps.entity.enums;
+
+public enum ReportType {
+    STUDENT_PERFORMANCE,
+    STUDENT_RISK_PREDICTION,
+    ATTENDANCE_REPORT,
+    DEPARTMENT_REPORT,
+    PREDICTION_SUMMARY,
+    INTERVENTION_REPORT
+}

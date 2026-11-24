@@ -1,0 +1,173 @@
+{
+  "audit_type": "read_only_existing_artifact_evaluation",
+  "artifact_path": "C:\\Users\\Abhay\\Desktop\\final_year_project_EDPS\\ml\\models\\dropout_model.joblib",
+  "artifact_algorithm": "K-Nearest Neighbors",
+  "artifact_model_version": "v1.0.0-K-NearestNeighbors",
+  "dataset_path": "C:\\Users\\Abhay\\Desktop\\final_year_project_EDPS\\ml\\datasets\\raw\\edps_student_training_data.csv",
+  "dataset_rows": 600,
+  "cleaned_rows": 600,
+  "feature_count": 12,
+  "train_rows": 480,
+  "test_rows": 120,
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true
+  },
+  "test_class_distribution": {
+    "negative": 94,
+    "positive": 26
+  },
+  "recomputed_metrics": {
+    "accuracy": 0.9,
+    "precision": 0.7917,
+    "recall": 0.7308,
+    "f1_score": 0.76,
+    "roc_auc": 0.9292,
+    "confusion_matrix": [
+      [
+        89,
+        5
+      ],
+      [
+        7,
+        19
+      ]
+    ],
+    "sample_count": 120
+  },
+  "artifact_metrics": {
+    "accuracy": 0.9,
+    "precision": 0.7917,
+    "recall": 0.7308,
+    "f1_score": 0.76,
+    "roc_auc": 0.9292,
+    "confusion_matrix": [
+      [
+        89,
+        5
+      ],
+      [
+        7,
+        19
+      ]
+    ],
+    "sample_count": 120
+  },
+  "documented_metrics": {
+    "accuracy": 0.9,
+    "precision": 0.7917,
+    "recall": 0.7308,
+    "f1_score": 0.76,
+    "roc_auc": 0.9292,
+    "confusion_matrix": [
+      [
+        89,
+        5
+      ],
+      [
+        7,
+        19
+      ]
+    ],
+    "sample_count": 120
+  },
+  "metrics_match_artifact": true,
+  "metrics_match_documented": true,
+  "calibration": {
+    "brier_score": 0.073682,
+    "log_loss": 0.497866,
+    "expected_calibration_error_10_bins": 0.058308,
+    "reliability_bins": [
+      {
+        "mean_predicted_score": 0.0,
+        "observed_positive_rate": 0.014925
+      },
+      {
+        "mean_predicted_score": 0.187707,
+        "observed_positive_rate": 0.153846
+      },
+      {
+        "mean_predicted_score": 0.211121,
+        "observed_positive_rate": 0.2
+      },
+      {
+        "mean_predicted_score": 0.388324,
+        "observed_positive_rate": 0.6
+      },
+      {
+        "mean_predicted_score": 0.416025,
+        "observed_positive_rate": 0.0
+      },
+      {
+        "mean_predicted_score": 0.576433,
+        "observed_positive_rate": 0.5
+      },
+      {
+        "mean_predicted_score": 0.637244,
+        "observed_positive_rate": 0.6
+      },
+      {
+        "mean_predicted_score": 0.7705,
+        "observed_positive_rate": 0.5
+      },
+      {
+        "mean_predicted_score": 0.817274,
+        "observed_positive_rate": 1.0
+      },
+      {
+        "mean_predicted_score": 1.0,
+        "observed_positive_rate": 1.0
+      }
+    ]
+  },
+  "score_distribution": {
+    "unique_score_count": 47,
+    "most_common_scores": [
+      {
+        "score": 0.0,
+        "count": 67
+      },
+      {
+        "score": 1.0,
+        "count": 8
+      },
+      {
+        "score": 0.146167,
+        "count": 1
+      },
+      {
+        "score": 0.183203,
+        "count": 1
+      },
+      {
+        "score": 0.188076,
+        "count": 1
+      },
+      {
+        "score": 0.189138,
+        "count": 1
+      },
+      {
+        "score": 0.189939,
+        "count": 1
+      },
+      {
+        "score": 0.190064,
+        "count": 1
+      },
+      {
+        "score": 0.190778,
+        "count": 1
+      },
+      {
+        "score": 0.191146,
+        "count": 1
+      }
+    ],
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.22544070556858883
+  },
+  "interpretation": "KNN predict_proba returns a local neighbor-vote fraction. It is a classification score, not a calibrated dropout probability. The reported discrimination metrics are valid for this hold-out split; percentage labels must not be described as calibrated probabilities."
+}

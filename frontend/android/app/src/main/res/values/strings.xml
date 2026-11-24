@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">EDPS</string>
+    <string name="title_activity_main">EDPS</string>
+    <string name="package_name">com.edps.app</string>
+    <string name="custom_url_scheme">com.edps.app</string>
+</resources>

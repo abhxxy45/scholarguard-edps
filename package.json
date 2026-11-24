@@ -1,0 +1,14 @@
+{
+  "name": "edps-root",
+  "version": "1.0.0",
+  "description": "EDPS Project Root - Database Tooling Commands",
+  "private": true,
+  "scripts": {
+    "db:studio": "cd database/prisma-tools && npm run db:studio",
+    "db:pull": "cd database/prisma-tools && npm run db:pull",
+    "db:generate": "cd database/prisma-tools && npm run db:generate"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

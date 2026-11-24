@@ -1,0 +1,20 @@
+{
+  "name": "edps-prisma-tools",
+  "version": "1.0.0",
+  "description": "Prisma tooling for EDPS database inspection",
+  "private": true,
+  "scripts": {
+    "db:pull": "prisma db pull",
+    "db:generate": "prisma generate",
+    "db:studio": "prisma studio --port 5555 --hostname localhost"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0"
+  },
+  "devDependencies": {
+    "prisma": "^5.22.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

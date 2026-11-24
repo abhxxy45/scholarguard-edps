@@ -1,0 +1,223 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R
+   /MediaBox [0 0 595.28 841.89]
+   /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >>
+   /Contents 6 0 R
+>>
+endobj
+6 0 obj
+<< /Length 2542 >>
+stream
+0.09 0.29 0.23 rg
+0 800 595 42 re f
+1 1 1 rg
+BT /F2 14 Tf 40 815 Td (EDPS ACADEMIC COURSE NOTES - IT101) Tj ET
+0.15 0.15 0.15 rg
+BT /F2 18 Tf 40 760 Td (Unit 1: Programming Principles with C) Tj ET
+BT /F1 11 Tf 40 740 Td (Subject: Programming Principles with C | Program: B.Sc. Curriculum) Tj ET
+BT /F1 10 Tf 40 725 Td (Authorized Academic Lecture Notes - Page 1 of 3) Tj ET
+0.85 0.85 0.85 RG 1.5 w 40 710 m 555 710 l S
+0.72 0.29 0.29 rg
+BT /F2 15 Tf 40 680 Td (Chapter 1: Introduction to Programming with C) Tj ET
+0.25 0.25 0.25 rg
+BT /F1 10 Tf 40 655 Td (This handout covers foundational concepts of imperative programming in C.) Tj ET
+0.25 0.25 0.25 rg
+BT /F1 10 Tf 40 639 Td () Tj ET
+0.09 0.29 0.23 rg
+BT /F2 13 Tf 40 623 Td (1.1 Fundamental Programming Concepts) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 601 Td (\267 Algorithms, Flowcharts, and Pseudocode representations.) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 585 Td (\267 Machine Language, Assembly Language, and High-Level Languages.) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 569 Td (\267 Compiler vs Interpreter: Compilation stages (Preprocessing, Compilation, Assembly, Linking).) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 553 Td (\267 The C Preprocessor and Header Files (#include <stdio.h>, #define constants).) Tj ET
+0.25 0.25 0.25 rg
+BT /F1 10 Tf 40 537 Td () Tj ET
+0.09 0.29 0.23 rg
+BT /F2 13 Tf 40 521 Td (1.2 Structure of a C Program) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 499 Td (\267 Documentation Section and Header File Inclusions.) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 483 Td (\267 Global Declarations and Function Prototypes.) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 467 Td (\267 The main() function: Entry point, command line arguments, and return types.) Tj ET
+0.25 0.25 0.25 rg
+BT /F1 10 Tf 40 451 Td () Tj ET
+0.09 0.29 0.23 rg
+BT /F2 13 Tf 40 435 Td (1.3 Sample First Program) Tj ET
+0.96 0.96 0.94 rg
+50 410 495 15 re f
+0.1 0.1 0.1 rg
+BT /F1 9 Tf 55 413 Td (#include <stdio.h>) Tj ET
+0.96 0.96 0.94 rg
+50 394 495 15 re f
+0.1 0.1 0.1 rg
+BT /F1 9 Tf 55 397 Td (int main() {) Tj ET
+0.96 0.96 0.94 rg
+50 378 495 15 re f
+0.1 0.1 0.1 rg
+BT /F1 9 Tf 55 381 Td (printf("Welcome to EDPS Course Notes!\n");) Tj ET
+0.96 0.96 0.94 rg
+50 362 495 15 re f
+0.1 0.1 0.1 rg
+BT /F1 9 Tf 55 365 Td (return 0;) Tj ET
+0.96 0.96 0.94 rg
+50 346 495 15 re f
+0.1 0.1 0.1 rg
+BT /F1 9 Tf 55 349 Td (}) Tj ET
+0.85 0.85 0.85 RG 1 w 40 45 m 555 45 l S
+0.5 0.5 0.5 rg
+BT /F1 8 Tf 40 32 Td (Early Dropout Prediction System \(EDPS\) - Academic Course Notes Repository) Tj ET
+BT /F2 8 Tf 500 32 Td (Page 1 of 3) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R
+   /MediaBox [0 0 595.28 841.89]
+   /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >>
+   /Contents 8 0 R
+>>
+endobj
+8 0 obj
+<< /Length 2454 >>
+stream
+0.09 0.29 0.23 rg
+0 800 595 42 re f
+1 1 1 rg
+BT /F2 14 Tf 40 815 Td (EDPS ACADEMIC COURSE NOTES - IT101) Tj ET
+0.15 0.15 0.15 rg
+BT /F2 18 Tf 40 760 Td (Unit 1: Programming Principles with C) Tj ET
+BT /F1 11 Tf 40 740 Td (Subject: Programming Principles with C | Program: B.Sc. Curriculum) Tj ET
+BT /F1 10 Tf 40 725 Td (Authorized Academic Lecture Notes - Page 2 of 3) Tj ET
+0.85 0.85 0.85 RG 1.5 w 40 710 m 555 710 l S
+0.72 0.29 0.29 rg
+BT /F2 15 Tf 40 680 Td (Chapter 2: Variables, Data Types & Operators) Tj ET
+0.25 0.25 0.25 rg
+BT /F1 10 Tf 40 655 Td (Understanding memory representation, primitive types, and operator precedence.) Tj ET
+0.25 0.25 0.25 rg
+BT /F1 10 Tf 40 639 Td () Tj ET
+0.09 0.29 0.23 rg
+BT /F2 13 Tf 40 623 Td (2.1 Primitive Data Types & Modifiers) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 601 Td (\267 Integer Types: short, int, long, unsigned int with signedness rules.) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 585 Td (\267 Floating Point: float (single precision), double (double precision), long double.) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 569 Td (\267 Character Type: char, ASCII character encoding, escape sequences (\n, \t).) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 553 Td (\267 Storage Classes: auto, register, static, extern and variable scope.) Tj ET
+0.25 0.25 0.25 rg
+BT /F1 10 Tf 40 537 Td () Tj ET
+0.09 0.29 0.23 rg
+BT /F2 13 Tf 40 521 Td (2.2 Operators and Expression Evaluation) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 499 Td (\267 Arithmetic Operators: +, -, *, /, % (modulus on integral operands).) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 483 Td (\267 Relational and Logical Operators: <, <=, >, >=, ==, !=, &&, ||, !.) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 467 Td (\267 Bitwise Operators: &, |, ^, ~, <<, >> for hardware-level manipulation.) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 451 Td (\267 Operator Precedence and Associativity Table.) Tj ET
+0.25 0.25 0.25 rg
+BT /F1 10 Tf 40 435 Td () Tj ET
+0.09 0.29 0.23 rg
+BT /F2 13 Tf 40 419 Td (2.3 Formatted Input / Output) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 397 Td (\267 printf() format specifiers: %d, %f, %c, %s, %lf, %p, width and precision flags.) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 381 Td (\267 scanf() input buffer, address-of operator (&), and whitespace handling.) Tj ET
+0.85 0.85 0.85 RG 1 w 40 45 m 555 45 l S
+0.5 0.5 0.5 rg
+BT /F1 8 Tf 40 32 Td (Early Dropout Prediction System \(EDPS\) - Academic Course Notes Repository) Tj ET
+BT /F2 8 Tf 500 32 Td (Page 2 of 3) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R
+   /MediaBox [0 0 595.28 841.89]
+   /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >>
+   /Contents 10 0 R
+>>
+endobj
+10 0 obj
+<< /Length 2117 >>
+stream
+0.09 0.29 0.23 rg
+0 800 595 42 re f
+1 1 1 rg
+BT /F2 14 Tf 40 815 Td (EDPS ACADEMIC COURSE NOTES - IT101) Tj ET
+0.15 0.15 0.15 rg
+BT /F2 18 Tf 40 760 Td (Unit 1: Programming Principles with C) Tj ET
+BT /F1 11 Tf 40 740 Td (Subject: Programming Principles with C | Program: B.Sc. Curriculum) Tj ET
+BT /F1 10 Tf 40 725 Td (Authorized Academic Lecture Notes - Page 3 of 3) Tj ET
+0.85 0.85 0.85 RG 1.5 w 40 710 m 555 710 l S
+0.72 0.29 0.29 rg
+BT /F2 15 Tf 40 680 Td (Chapter 3: Practice Problem Set & Review) Tj ET
+0.25 0.25 0.25 rg
+BT /F1 10 Tf 40 655 Td (Complete the following lab assignments before the next lecture session.) Tj ET
+0.25 0.25 0.25 rg
+BT /F1 10 Tf 40 639 Td () Tj ET
+0.09 0.29 0.23 rg
+BT /F2 13 Tf 40 623 Td (3.1 Lab Exercises) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 601 Td (\267 Exercise 1: Write a C program to compute real and complex roots of a quadratic equation.) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 585 Td (\267 Exercise 2: Implement a menu-driven temperature conversion utility (Celsius / Fahrenheit).) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 569 Td (\267 Exercise 3: Calculate gross salary given basic pay, DA (40%), and HRA (20%).) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 553 Td (\267 Exercise 4: Reverse a 4-digit integer and determine if it is a palindrome.) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 537 Td (\267 Exercise 5: Implement bitwise flags for student permission management.) Tj ET
+0.25 0.25 0.25 rg
+BT /F1 10 Tf 40 521 Td () Tj ET
+0.09 0.29 0.23 rg
+BT /F2 13 Tf 40 505 Td (3.2 Recommended Textbooks & References) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 483 Td (\267 Programming in ANSI C by E. Balagurusamy (8th Edition, McGraw Hill).) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 467 Td (\267 The C Programming Language by Brian W. Kernighan and Dennis M. Ritchie (Prentice Hall).) Tj ET
+0.2 0.2 0.2 rg
+BT /F1 10 Tf 55 451 Td (\267 EDPS Central Digital Library Course Portal (Notes & Slides).) Tj ET
+0.85 0.85 0.85 RG 1 w 40 45 m 555 45 l S
+0.5 0.5 0.5 rg
+BT /F1 8 Tf 40 32 Td (Early Dropout Prediction System \(EDPS\) - Academic Course Notes Repository) Tj ET
+BT /F2 8 Tf 500 32 Td (Page 3 of 3) Tj ET
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000133 00000 n 
+0000000203 00000 n 
+0000000278 00000 n 
+0000000429 00000 n 
+0000003023 00000 n 
+0000003174 00000 n 
+0000005680 00000 n 
+0000005832 00000 n 
+trailer
+<< /Size 11
+   /Root 1 0 R
+>>
+startxref
+8002
+%%EOF
