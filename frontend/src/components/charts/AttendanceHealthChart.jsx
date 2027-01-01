@@ -36,12 +36,12 @@ export default function AttendanceHealthChart({
         label: 'Number of Student Records',
         data: [goodCount, warningCount, criticalCount],
         backgroundColor: [
-          '#3F7D5A', // Good (Forest Sage)
-          '#C58A2A', // Warning (Warm Amber)
-          '#B84A4A'  // Critical (Institutional Crimson)
+          '#3F7D5A', // Good
+          '#C58A2A', // Warning
+          '#B84A4A'  // Critical
         ],
         borderColor: [
-          '#2F6B57',
+          '#6D001A',
           '#A67320',
           '#9E3B3B'
         ],
@@ -57,10 +57,10 @@ export default function AttendanceHealthChart({
     plugins: {
       legend: { display: false },
       tooltip: {
-        backgroundColor: '#174A3A',
+        backgroundColor: '#6D001A',
         titleColor: '#FFFFFF',
-        bodyColor: '#DFECE5',
-        borderColor: '#1E5846',
+        bodyColor: '#F8E9ED',
+        borderColor: '#850020',
         borderWidth: 1,
         padding: 10,
         cornerRadius: 8,
@@ -76,12 +76,12 @@ export default function AttendanceHealthChart({
     scales: {
       x: {
         grid: { display: false },
-        ticks: { font: { size: 10, weight: '600' }, color: '#73716B' }
+        ticks: { font: { size: 10, weight: '600' }, color: '#666666' }
       },
       y: {
         beginAtZero: true,
-        grid: { color: '#E5E1D8' },
-        ticks: { precision: 0, font: { size: 10 }, color: '#73716B' }
+        grid: { color: '#E5E5E5' },
+        ticks: { precision: 0, font: { size: 10 }, color: '#666666' }
       }
     }
   };
@@ -89,8 +89,8 @@ export default function AttendanceHealthChart({
   return (
     <div className="w-full h-56 flex flex-col justify-between">
       <div className="flex items-center justify-between text-xs px-1 mb-2">
-        <span className="text-[#73716B] font-medium">Cohort Average:</span>
-        <span className="font-extrabold text-[#174A3A] bg-[#EBF2EE] px-2.5 py-0.5 rounded-lg border border-[#D5E3DB]">
+        <span className="text-[#666666] font-medium">Cohort Average:</span>
+        <span className="font-extrabold text-[#6D001A] bg-[#F8E9ED] px-2.5 py-0.5 rounded-lg border border-[#D5E3DB]">
           {averageAttendance}%
         </span>
       </div>
@@ -100,3 +100,5 @@ export default function AttendanceHealthChart({
     </div>
   );
 }
+
+

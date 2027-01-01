@@ -5,19 +5,18 @@
 
 /* CSS Variables for Dynamic Theme Switching */
 :root {
-  --bg-primary: #F7F5EF;
+  --bg-primary: #F7F5F5;
   --bg-card: #FFFFFF;
-  --bg-card-hover: #FAF9F5;
-  --bg-subtle: #FAF9F5;
-  --text-primary: #252525;
-  --text-secondary: #73716B;
-  --border-color: #E5E1D8;
-  --border-hover: #C5BFB2;
-  --brand-primary: #174A3A;
-  --brand-primary-hover: #1E5846;
-  --brand-secondary: #2F6B57;
-  --brand-accent: #D97757;
-  --brand-accent-hover: #C86646;
+  --bg-card-hover: #FAF5F6;
+  --bg-subtle: #FAF5F6;
+  --text-primary: #171717;
+  --text-secondary: #666666;
+  --border-color: #E5E5E5;
+  --border-hover: #D4D4D4;
+  --brand-primary: #6D001A;
+  --brand-primary-hover: #850020;
+  --brand-secondary: #850020;
+  --brand-accent: #F8E9ED;
 
   --risk-low-bg: #F0F5F2;
   --risk-low-text: #3F7D5A;
@@ -30,38 +29,49 @@
   --risk-high-bg: #FAF0F0;
   --risk-high-text: #B84A4A;
   --risk-high-border: #EABBBB;
+
+  --sidebar-bg: #000000;
+  --sidebar-text: #FFFFFF;
+  --sidebar-border: #1A1A1A;
+  --sidebar-active: #6D001A;
+  --sidebar-hover: #1A1A1A;
 }
 
 [data-theme="dark"],
 .dark {
-  --bg-primary: #131615;
-  --bg-card: #1C201E;
-  --bg-card-hover: #232926;
-  --bg-subtle: #232926;
-  --text-primary: #EBE8E1;
-  --text-secondary: #9DA39F;
-  --border-color: #2C3330;
-  --border-hover: #3D4743;
-  --brand-primary: #2D725B;
-  --brand-primary-hover: #388B6F;
-  --brand-secondary: #3B826A;
-  --brand-accent: #E08569;
-  --brand-accent-hover: #E69378;
+  --bg-primary: #F7F5F5;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FAF5F6;
+  --bg-subtle: #FAF5F6;
+  --text-primary: #171717;
+  --text-secondary: #666666;
+  --border-color: #E5E5E5;
+  --border-hover: #D4D4D4;
+  --brand-primary: #6D001A;
+  --brand-primary-hover: #850020;
+  --brand-secondary: #850020;
+  --brand-accent: #F8E9ED;
 
-  --risk-low-bg: #1A3326;
-  --risk-low-text: #74D5A4;
-  --risk-low-border: #2C5943;
+  --risk-low-bg: #F0F5F2;
+  --risk-low-text: #3F7D5A;
+  --risk-low-border: #C2D9CD;
 
-  --risk-med-bg: #332A18;
-  --risk-med-text: #F2BE63;
-  --risk-med-border: #66532B;
+  --risk-med-bg: #FAF4E8;
+  --risk-med-text: #C58A2A;
+  --risk-med-border: #ECD09D;
 
-  --risk-high-bg: #381E1E;
-  --risk-high-text: #FFA3A3;
-  --risk-high-border: #6B2F2F;
+  --risk-high-bg: #FAF0F0;
+  --risk-high-text: #B84A4A;
+  --risk-high-border: #EABBBB;
+
+  --sidebar-bg: #000000;
+  --sidebar-text: #FFFFFF;
+  --sidebar-border: #1A1A1A;
+  --sidebar-active: #6D001A;
+  --sidebar-hover: #1A1A1A;
 }
 
-/* Warm Ivory + Forest Green + Terracotta: Academic Institution Design System */
+/* ScholarGuard Burgundy + Black + White: Premium Academic SaaS Design System */
 @layer base {
   body {
     background-color: var(--bg-primary);
@@ -75,26 +85,20 @@
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  /* Academic Parchment / Warm Minimal Scrollbar */
+  /* Premium Minimal Scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #EFECE2;
-  }
-  .dark ::-webkit-scrollbar-track {
-    background: #181C1A;
+    background: #F0EDEE;
   }
   ::-webkit-scrollbar-thumb {
-    background: #D2CCC0;
+    background: #C4A7AC;
     border-radius: 9999px;
   }
-  .dark ::-webkit-scrollbar-thumb {
-    background: #313936;
-  }
   ::-webkit-scrollbar-thumb:hover {
-    background: #B8B0A2;
+    background: #A86C7C;
   }
 }
 
@@ -106,19 +110,19 @@
   display: none !important;
 }
 
-/* Institutional Academic Card Styles */
+/* Premium ScholarGuard Card Styles */
 .edps-card,
 .aurora-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 16px;
-  box-shadow: 0 1px 3px rgba(23, 74, 58, 0.03), 0 1px 2px rgba(23, 74, 58, 0.02);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .edps-card:hover,
 .aurora-card:hover {
   border-color: var(--border-hover);
-  box-shadow: 0 8px 24px -4px rgba(23, 74, 58, 0.08), 0 2px 6px -1px rgba(23, 74, 58, 0.03);
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
   transform: translateY(-2px);
 }
 
@@ -128,7 +132,7 @@
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 16px;
-  box-shadow: 0 1px 3px rgba(23, 74, 58, 0.03);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
 }
@@ -144,7 +148,7 @@
 }
 .edps-metric-card:hover {
   border-color: var(--border-hover);
-  box-shadow: 0 8px 24px -4px rgba(23, 74, 58, 0.09), 0 2px 8px -1px rgba(23, 74, 58, 0.04);
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.08), 0 2px 8px -1px rgba(0, 0, 0, 0.04);
   transform: translateY(-2.5px);
 }
 .edps-metric-card:hover::before {
@@ -157,16 +161,16 @@
   background: #C58A2A;
 }
 .edps-metric-card.card-risk-terracotta:hover::before {
-  background: var(--brand-accent);
+  background: var(--brand-primary);
 }
 
 /* Static card utility */
 .edps-card-static {
   transform: none !important;
-  box-shadow: 0 1px 3px rgba(23, 74, 58, 0.03) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
 }
 
-/* Deep Forest Green & Terracotta Institutional Buttons */
+/* Burgundy Primary Buttons */
 .edps-btn-primary,
 .aurora-btn-primary {
   background: var(--brand-primary) !important;
@@ -176,58 +180,58 @@
   font-weight: 600;
   font-size: 0.875rem;
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 4px rgba(23, 74, 58, 0.12);
+  box-shadow: 0 2px 4px rgba(109, 0, 26, 0.12);
   cursor: pointer;
 }
 .edps-btn-primary:hover,
 .aurora-btn-primary:hover {
   background: var(--brand-primary-hover) !important;
   border-color: var(--brand-primary-hover) !important;
-  box-shadow: 0 4px 14px rgba(23, 74, 58, 0.22);
+  box-shadow: 0 4px 14px rgba(109, 0, 26, 0.22);
   transform: translateY(-1.5px);
 }
 .edps-btn-primary:active,
 .aurora-btn-primary:active {
   transform: translateY(0.5px) scale(0.98);
-  box-shadow: 0 1px 3px rgba(23, 74, 58, 0.2);
+  box-shadow: 0 1px 3px rgba(109, 0, 26, 0.2);
 }
 
-.edps-btn-brand,
-.btn-terracotta {
-  background: var(--brand-accent) !important;
-  color: #FFFFFF !important;
-  border: 1px solid var(--brand-accent) !important;
-  border-radius: 12px;
-  font-weight: 600;
-  font-size: 0.875rem;
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 5px rgba(217, 119, 87, 0.18);
-  cursor: pointer;
-}
-.edps-btn-brand:hover,
-.btn-terracotta:hover {
-  background: var(--brand-accent-hover) !important;
-  border-color: var(--brand-accent-hover) !important;
-  box-shadow: 0 4px 14px rgba(217, 119, 87, 0.28);
-  transform: translateY(-1.5px);
-}
-
+/* Secondary Black Buttons */
 .edps-btn-secondary,
 .aurora-btn-secondary {
-  background-color: var(--bg-card) !important;
-  color: var(--text-primary) !important;
-  border: 1px solid var(--border-color) !important;
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #000000 !important;
   border-radius: 12px;
   font-weight: 600;
   font-size: 0.875rem;
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 1px 3px rgba(37, 37, 37, 0.04);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   cursor: pointer;
 }
 .edps-btn-secondary:hover,
 .aurora-btn-secondary:hover {
-  background-color: var(--bg-card-hover) !important;
-  border-color: var(--brand-primary) !important;
+  background-color: #1A1A1A !important;
+  border-color: #1A1A1A !important;
+  transform: translateY(-1px);
+}
+
+/* Outline Burgundy Buttons */
+.edps-btn-outline,
+.aurora-btn-outline {
+  background: #FFFFFF !important;
+  color: var(--brand-primary) !important;
+  border: 1px solid var(--brand-primary) !important;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+}
+.edps-btn-outline:hover,
+.aurora-btn-outline:hover {
+  background: var(--brand-accent) !important;
   color: var(--brand-primary) !important;
   transform: translateY(-1px);
 }
@@ -258,7 +262,7 @@
   transition: background-color 0.15s ease;
 }
 .edps-table tbody tr:hover {
-  background-color: var(--bg-subtle) !important;
+  background-color: var(--bg-card-hover) !important;
 }
 
 /* Risk Badges */

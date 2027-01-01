@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { Shield } from 'lucide-react';
+import Floating3DObject from '../animation/Floating3DObject';
 
 export default function StartupAnimation({ onComplete, isReady = false }) {
   const [progress, setProgress] = useState(0);
@@ -49,32 +51,57 @@ export default function StartupAnimation({ onComplete, isReady = false }) {
     <div
       role="status"
       aria-label="EDPS is starting"
-      className={`fixed inset-0 z-[999] flex flex-col items-center justify-center p-6 bg-[#F7F5EF] dark:bg-[#131615] text-[#252525] dark:text-[#EBE8E1] transition-opacity duration-200 ease-out font-sans ${
+      className={`fixed inset-0 z-[999] flex flex-col items-center justify-center p-6 bg-[#F7F5F5] text-[#171717] transition-opacity duration-200 ease-out font-sans ${
         exiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(23,74,58,0.06)_0%,transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(116,213,164,0.06)_0%,transparent_70%)] pointer-events-none" />
+      {/* 3D Floating Object Background */}
+      <div className="absolute inset-0 overflow-hidden">
+        <Floating3DObject object="graduation-cap" color="#6D001A" intensity={0.3} speed={1} size={200} className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+      </div>
+
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(109,0,26,0.04)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="relative z-10 flex flex-col items-center text-center max-w-sm w-full">
-        <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-[#174A3A] dark:bg-[#1E5846] text-white flex items-center justify-center shadow-lg border-2 border-[#235847] dark:border-[#2F6B57]">
-          <Shield className="w-10 h-10 sm:w-12 sm:h-12 text-[#FAF9F5] stroke-[2.2]" />
-        </div>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, type: 'spring', stiffness: 300, damping: 30 }}
+          className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-[#6D001A] text-white flex items-center justify-center shadow-lg border-2 border-[#850020]/30 mb-4"
+        >
+          <Shield className="w-10 h-10 sm:w-12 sm:h-12 text-[#F8E9ED] stroke-[2.2]" />
+        </motion.div>
 
-        <h1 className="mt-5 text-2xl sm:text-3xl font-black tracking-tight text-[#252525] dark:text-white">
+        <motion.h1
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mt-5 text-2xl sm:text-3xl font-black tracking-tight text-[#171717]"
+        >
           EDPS
-        </h1>
-        <p className="mt-1 text-xs sm:text-sm font-semibold text-[#174A3A] dark:text-[#74D5A4]">
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="mt-1 text-xs sm:text-sm font-semibold text-[#6D001A]"
+        >
           Educational Data Prediction System
-        </p>
+        </motion.p>
 
-        <div className="mt-7 w-40 sm:w-52">
-          <div className="h-1.5 w-full bg-[#E5E1D8] dark:bg-[#2C3330] rounded-full overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="mt-7 w-40 sm:w-52"
+        >
+          <div className="h-1.5 w-full bg-[#E5E5E5] rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-[#174A3A] to-[#2F6B57] dark:from-[#74D5A4] dark:to-[#499E81] rounded-full transition-all duration-150 ease-out"
+              className="h-full bg-gradient-to-r from-[#6D001A] to-[#850020] rounded-full transition-all duration-150 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

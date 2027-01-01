@@ -35,10 +35,10 @@ export default function RiskDistributionChart({ distribution, riskDistribution, 
       {
         data: [low, medium, high, unassessed],
         backgroundColor: [
-          '#3F7D5A', // Low Risk (Forest Sage)
-          '#C58A2A', // Medium Risk (Warm Amber)
-          '#B84A4A', // High Risk (Institutional Crimson)
-          '#E5E1D8'  // Unassessed (Warm Border tone)
+          '#3F7D5A', // Low Risk
+          '#C58A2A', // Medium Risk
+          '#B84A4A', // High Risk
+          '#E5E5E5'  // Unassessed
         ],
         borderColor: '#FFFFFF',
         borderWidth: 2,
@@ -58,14 +58,14 @@ export default function RiskDistributionChart({ distribution, riskDistribution, 
           boxWidth: 12,
           padding: 14,
           font: { size: 11, weight: '600', family: 'Inter, system-ui' },
-          color: '#73716B'
+          color: '#666666'
         }
       },
       tooltip: {
-        backgroundColor: '#174A3A',
+        backgroundColor: '#6D001A',
         titleColor: '#FFFFFF',
-        bodyColor: '#DFECE5',
-        borderColor: '#1E5846',
+        bodyColor: '#F8E9ED',
+        borderColor: '#850020',
         borderWidth: 1,
         padding: 10,
         cornerRadius: 8,
@@ -86,10 +86,12 @@ export default function RiskDistributionChart({ distribution, riskDistribution, 
         <Doughnut data={data} options={options} />
         {/* Center Text with total student count */}
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none pb-10">
-          <span className="text-3xl font-black tracking-tight text-[#252525]">{total}</span>
-          <span className="text-[10px] font-bold text-[#73716B] uppercase tracking-wider">Students</span>
+          <span className="text-3xl font-black tracking-tight text-[#171717]">{total}</span>
+          <span className="text-[10px] font-bold text-[#666666] uppercase tracking-wider">Students</span>
         </div>
       </div>
     </div>
   );
 }
+
+

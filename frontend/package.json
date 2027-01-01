@@ -16,14 +16,18 @@
     "@capacitor/filesystem": "^8.0.0",
     "@capacitor/preferences": "^8.0.1",
     "@capacitor/share": "^8.0.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "axios": "^1.20.0",
     "bootstrap": "^5.3.8",
     "chart.js": "^4.5.1",
+    "framer-motion": "^15.0.3",
     "lucide-react": "^1.45.0",
     "react": "^19.2.8",
     "react-chartjs-2": "^5.3.1",
     "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.3"
+    "react-router-dom": "^7.18.3",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/react": "^19.2.18",

@@ -31,15 +31,15 @@ export default function DepartmentBarChart({ departmentStats = [] }) {
       {
         label: 'Total Students',
         data: totalStudents,
-        backgroundColor: '#174A3A', // Primary Forest Green
-        borderColor: '#10352A',
+        backgroundColor: '#6D001A', // Primary Burgundy
+        borderColor: '#3A000D',
         borderWidth: 1,
         borderRadius: 6
       },
       {
         label: 'High Risk Students',
         data: highRiskStudents,
-        backgroundColor: '#B84A4A', // Institutional High Risk Crimson
+        backgroundColor: '#B84A4A', // High Risk Burgundy
         borderColor: '#9E3B3B',
         borderWidth: 1,
         borderRadius: 6
@@ -57,14 +57,14 @@ export default function DepartmentBarChart({ departmentStats = [] }) {
           boxWidth: 12,
           padding: 14,
           font: { size: 11, weight: '600', family: 'Inter, system-ui' },
-          color: '#73716B'
+          color: '#666666'
         }
       },
       tooltip: {
-        backgroundColor: '#174A3A',
+        backgroundColor: '#6D001A',
         titleColor: '#FFFFFF',
-        bodyColor: '#DFECE5',
-        borderColor: '#1E5846',
+        bodyColor: '#F8E9ED',
+        borderColor: '#850020',
         borderWidth: 1,
         padding: 10,
         cornerRadius: 8,
@@ -83,12 +83,12 @@ export default function DepartmentBarChart({ departmentStats = [] }) {
     scales: {
       x: {
         grid: { display: false },
-        ticks: { font: { size: 11, weight: '600' }, color: '#73716B' }
+        ticks: { font: { size: 11, weight: '600' }, color: '#666666' }
       },
       y: {
         beginAtZero: true,
-        grid: { color: '#E5E1D8' },
-        ticks: { precision: 0, font: { size: 10 }, color: '#73716B' }
+        grid: { color: '#E5E5E5' },
+        ticks: { precision: 0, font: { size: 10 }, color: '#666666' }
       }
     }
   };
@@ -99,3 +99,5 @@ export default function DepartmentBarChart({ departmentStats = [] }) {
     </div>
   );
 }
+
+

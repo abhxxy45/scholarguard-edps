@@ -8,6 +8,12 @@ import Login from './pages/Login';
 import AdminDashboard from './pages/AdminDashboard';
 import FacultyDashboard from './pages/FacultyDashboard';
 import StudentDashboard from './pages/StudentDashboard';
+import PerformanceMonitoring from './pages/PerformanceMonitoring';
+import ExaminerLogin from './pages/ExaminerLogin';
+import ExaminerDashboard from './pages/ExaminerDashboard';
+import AdmissionForm from './pages/AdmissionForm';
+import ExcelAdmissionUpload from './pages/ExcelAdmissionUpload';
+import DataUpdating from './pages/DataUpdating';
 import Unauthorized from './pages/Unauthorized';
 import NotFound from './pages/NotFound';
 
@@ -28,13 +34,13 @@ class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#F7F5EF] dark:bg-[#131615] flex items-center justify-center p-6 text-[#252525] dark:text-[#EBE8E1]">
-          <div className="max-w-md w-full bg-[#FFFFFF] dark:bg-[#1C201E] border border-[#E5E1D8] dark:border-[#2C3330] rounded-2xl shadow-sm p-6 text-center space-y-4">
-            <div className="w-12 h-12 bg-[#B84A4A]/10 text-[#B84A4A] dark:text-[#FFA3A3] rounded-xl flex items-center justify-center mx-auto text-xl font-bold">
+        <div className="min-h-screen bg-[#F7F5F5] dark:bg-[#F7F5F5] flex items-center justify-center p-6 text-[#171717] text-[#171717]">
+          <div className="max-w-md w-full bg-[#FFFFFF] dark:bg-[#FFFFFF] border border-[#E5E5E5] border-[#E5E5E5] rounded-2xl shadow-sm p-6 text-center space-y-4">
+            <div className="w-12 h-12 bg-[#B84A4A]/10 text-[#B84A4A] text-[#B84A4A] rounded-xl flex items-center justify-center mx-auto text-xl font-bold">
               !
             </div>
-            <h2 className="text-lg font-bold text-[#252525] dark:text-white">Application Error</h2>
-            <p className="text-xs text-[#73716B] dark:text-[#9DA39F] leading-relaxed">
+            <h2 className="text-lg font-bold text-[#171717] dark:text-white">Application Error</h2>
+            <p className="text-xs text-[#666666] text-[#666666] leading-relaxed">
               {this.state.error?.message || 'An unexpected rendering error occurred.'}
             </p>
             <div className="pt-2 flex items-center justify-center gap-3">
@@ -43,13 +49,13 @@ class ErrorBoundary extends Component {
                   this.setState({ hasError: false });
                   window.location.reload();
                 }}
-                className="px-4 py-2 text-xs font-semibold rounded-xl bg-[#174A3A] text-white hover:bg-[#1E5846] transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold rounded-xl bg-[#6D001A] text-white hover:bg-[#850020] transition-colors cursor-pointer"
               >
                 Reload Page
               </button>
               <a
                 href="/"
-                className="px-4 py-2 text-xs font-semibold rounded-xl border border-[#E5E1D8] dark:border-[#2C3330] text-[#73716B] dark:text-[#9DA39F] hover:bg-[#FAF9F5] dark:hover:bg-[#232926] transition-colors"
+                className="px-4 py-2 text-xs font-semibold rounded-xl border border-[#E5E5E5] border-[#E5E5E5] text-[#666666] text-[#666666] hover:bg-[#F0EDEE] dark:hover:bg-[#F0EDEE] transition-colors"
               >
                 Go to Home
               </a>
@@ -75,9 +81,82 @@ export default function App() {
             <Route path="/login/student" element={<Login defaultRole="STUDENT" />} />
             <Route path="/login/faculty" element={<Login defaultRole="FACULTY" />} />
             <Route path="/login/admin" element={<Login defaultRole="ADMIN" />} />
+            <Route path="/login/examiner" element={<ExaminerLogin />} />
             <Route path="/unauthorized" element={<Unauthorized />} />
 
             {/* Role-Protected Routes */}
+            <Route
+              path="/examiner/*"
+              element={
+                <ProtectedRoute allowedRoles={['EXAMINER', 'ADMIN']}>
+                  <ExaminerDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/admission-form"
+              element={
+                <ProtectedRoute allowedRoles={['ADMIN', 'FACULTY']}>
+                  <AdmissionForm />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/faculty/admission-form"
+              element={
+                <ProtectedRoute allowedRoles={['ADMIN', 'FACULTY']}>
+                  <AdmissionForm />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/excel-upload"
+              element={
+                <ProtectedRoute allowedRoles={['ADMIN', 'FACULTY']}>
+                  <ExcelAdmissionUpload />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/faculty/excel-upload"
+              element={
+                <ProtectedRoute allowedRoles={['ADMIN', 'FACULTY']}>
+                  <ExcelAdmissionUpload />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/data-update"
+              element={
+                <ProtectedRoute allowedRoles={['ADMIN', 'FACULTY']}>
+                  <DataUpdating />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/faculty/data-update"
+              element={
+                <ProtectedRoute allowedRoles={['ADMIN', 'FACULTY']}>
+                  <DataUpdating />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/performance"
+              element={
+                <ProtectedRoute allowedRoles={['ADMIN']}>
+                  <PerformanceMonitoring />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/faculty/performance"
+              element={
+                <ProtectedRoute allowedRoles={['FACULTY', 'ADMIN']}>
+                  <PerformanceMonitoring />
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/admin/*"
               element={
@@ -112,3 +191,5 @@ export default function App() {
     </ErrorBoundary>
   );
 }
+
+

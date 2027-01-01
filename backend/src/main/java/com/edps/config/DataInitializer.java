@@ -77,6 +77,9 @@ public class DataInitializer implements CommandLineRunner {
         Role studentRole = roleRepository.findByName(RoleType.STUDENT).orElseGet(() ->
                 roleRepository.save(new Role(RoleType.STUDENT, "Undergraduate Student Profile")));
 
+        Role examinerRole = roleRepository.findByName(RoleType.EXAMINER).orElseGet(() ->
+                roleRepository.save(new Role(RoleType.EXAMINER, "Examination Centre - manages marks, CGPA and semester results")));
+
         // 2. Seed Baseline Test Accounts if not already created, or ensure they are ACTIVE
         if (!userRepository.existsByUsername("admin")) {
             User admin = new User(

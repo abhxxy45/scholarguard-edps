@@ -30,6 +30,7 @@ public class SecurityConfig {
     public static final String ROLE_ADMIN = "ADMIN";
     public static final String ROLE_FACULTY = "FACULTY";
     public static final String ROLE_STUDENT = "STUDENT";
+    public static final String ROLE_EXAMINER = "EXAMINER";
 
     @Autowired
     private CustomUserDetailsService customUserDetailsService;
@@ -91,6 +92,13 @@ public class SecurityConfig {
                 .antMatchers("/api/academic/**").hasAnyRole(ROLE_ADMIN, ROLE_FACULTY, ROLE_STUDENT)
                 .antMatchers("/api/students/**").hasAnyRole(ROLE_ADMIN, ROLE_FACULTY, ROLE_STUDENT)
                 .antMatchers("/api/predictions/**").hasAnyRole(ROLE_ADMIN, ROLE_FACULTY, ROLE_STUDENT)
+                // Examiner module (Examiner + Admin oversight)
+                .antMatchers("/api/examiner/**").hasAnyRole(ROLE_ADMIN, ROLE_EXAMINER)
+                // Student admission & Excel import (Admin + Faculty)
+                .antMatchers("/api/admission/**").hasAnyRole(ROLE_ADMIN, ROLE_FACULTY)
+                .antMatchers("/api/excel/**").hasAnyRole(ROLE_ADMIN, ROLE_FACULTY)
+                // Data updating (Admin + Faculty)
+                .antMatchers("/api/data-update/**").hasAnyRole(ROLE_ADMIN, ROLE_FACULTY)
                 .antMatchers("/api/dashboard/admin").hasRole(ROLE_ADMIN)
                 .antMatchers("/api/dashboard/faculty").hasAnyRole(ROLE_ADMIN, ROLE_FACULTY)
                 .antMatchers("/api/dashboard/student/**").hasRole(ROLE_STUDENT)

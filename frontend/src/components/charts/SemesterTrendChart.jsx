@@ -35,11 +35,11 @@ export default function SemesterTrendChart({ semesterTrends = [] }) {
       {
         label: 'SGPA (Term GPA)',
         data: sgpaData,
-        borderColor: '#174A3A', // Primary Forest Green
-        backgroundColor: 'rgba(23, 74, 58, 0.08)',
+        borderColor: '#6D001A', // Primary Burgundy
+        backgroundColor: 'rgba(109, 0, 26, 0.08)',
         fill: true,
         tension: 0.35,
-        pointBackgroundColor: '#174A3A',
+        pointBackgroundColor: '#6D001A',
         pointBorderColor: '#FFFFFF',
         pointBorderWidth: 2,
         pointRadius: 5,
@@ -49,11 +49,11 @@ export default function SemesterTrendChart({ semesterTrends = [] }) {
       {
         label: 'CGPA (Cumulative GPA)',
         data: cgpaData,
-        borderColor: '#D97757', // Accent Terracotta
-        backgroundColor: 'rgba(217, 119, 87, 0.06)',
+        borderColor: '#850020', // Burgundy hover
+        backgroundColor: 'rgba(133, 0, 32, 0.06)',
         fill: true,
         tension: 0.35,
-        pointBackgroundColor: '#D97757',
+        pointBackgroundColor: '#850020',
         pointBorderColor: '#FFFFFF',
         pointBorderWidth: 2,
         pointRadius: 5,
@@ -74,14 +74,14 @@ export default function SemesterTrendChart({ semesterTrends = [] }) {
           boxWidth: 12,
           padding: 14,
           font: { size: 11, weight: '600', family: 'Inter, system-ui' },
-          color: '#73716B'
+          color: '#666666'
         }
       },
       tooltip: {
-        backgroundColor: '#174A3A',
+        backgroundColor: '#6D001A',
         titleColor: '#FFFFFF',
-        bodyColor: '#DFECE5',
-        borderColor: '#1E5846',
+        bodyColor: '#F8E9ED',
+        borderColor: '#850020',
         borderWidth: 1,
         padding: 10,
         cornerRadius: 8,
@@ -99,13 +99,13 @@ export default function SemesterTrendChart({ semesterTrends = [] }) {
     scales: {
       x: {
         grid: { display: false },
-        ticks: { font: { size: 11, weight: '600' }, color: '#73716B' }
+        ticks: { font: { size: 11, weight: '600' }, color: '#666666' }
       },
       y: {
         min: 0,
         max: 10,
-        grid: { color: '#E5E1D8' },
-        ticks: { stepSize: 2, font: { size: 10 }, color: '#73716B' }
+        grid: { color: '#E5E5E5' },
+        ticks: { stepSize: 2, font: { size: 10 }, color: '#666666' }
       }
     }
   };
@@ -116,3 +116,5 @@ export default function SemesterTrendChart({ semesterTrends = [] }) {
     </div>
   );
 }
+
+

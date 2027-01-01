@@ -53,12 +53,14 @@ import {
   BookOpen
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { AnimatedCounter, RevealSection } from '../components/animation/AnimatedPage';
+import TiltCard3D from '../components/animation/TiltCard';
 
 export default function AdminDashboard() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  const [activeTab, setActiveTab] = useState('dashboard'); // 'dashboard' | 'analytics' | 'reports' | 'students' | 'directory' | 'register' | 'add-student' | 'faculty' | 'add-faculty' | 'structure' | 'add-department' | 'users' | 'audit' | 'settings' | 'edit-student'
+  const [activeTab, setActiveTab] = useState('dashboard');
   const [sidebarOpen, setSidebarOpen] = useState(() => {
     if (typeof window !== 'undefined') {
       return window.innerWidth >= 1024;
@@ -70,7 +72,6 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [showAddFacultyModal, setShowAddFacultyModal] = useState(false);
 
-  // Auto-adapt sidebar state when crossing lg (1024px) breakpoint
   useEffect(() => {
     let prevWidth = typeof window !== 'undefined' ? window.innerWidth : 1200;
     const handleResize = () => {
@@ -86,12 +87,10 @@ export default function AdminDashboard() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Analytics State
   const [analytics, setAnalytics] = useState(null);
   const [analyticsLoading, setAnalyticsLoading] = useState(false);
   const [analyticsError, setAnalyticsError] = useState(null);
 
-  // Intervention modal state from High Risk list
   const [interventionModalOpen, setInterventionModalOpen] = useState(false);
   const [targetStudentForIntervention, setTargetStudentForIntervention] = useState(null);
 
@@ -184,8 +183,7 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F5EF] dark:bg-[#131615] text-[#252525] dark:text-[#EBE8E1] font-sans flex flex-col relative selection:bg-[#EBF2EE] selection:text-[#174A3A] transition-colors duration-200">
-      {/* Left Sidebar */}
+    <div className="min-h-screen bg-[#F7F5F5] text-[#171717] font-sans flex flex-col relative selection:bg-[#F8E9ED] selection:text-[#6D001A] transition-colors duration-200">
       <Sidebar
         role="ADMIN"
         activeTab={activeTab === 'analytics' ? 'dashboard' : activeTab}
@@ -197,7 +195,6 @@ export default function AdminDashboard() {
         onClose={() => setSidebarOpen(false)}
       />
 
-      {/* Main Content Layout with Top Header */}
       <div className={`flex flex-col min-h-screen relative z-10 transition-all duration-300 ease-in-out ${sidebarOpen ? 'lg:pl-72' : 'lg:pl-0'}`}>
         <Navbar
           backendConnected={!loading}
@@ -207,181 +204,187 @@ export default function AdminDashboard() {
         />
 
         <main className="p-4 sm:p-6 lg:p-8 flex-1 max-w-7xl w-full mx-auto space-y-6">
-          {/* Tab 0: Executive Analytics & KPIs */}
           {(activeTab === 'analytics' || activeTab === 'dashboard') && (
             <div className="space-y-6">
-              {/* Executive Command Banner */}
-              <div className="relative overflow-hidden rounded-xl bg-[#174A3A] border border-[#1E5846] p-6 sm:p-7 text-white shadow-xs">
+              <div className="relative overflow-hidden rounded-xl bg-[#6D001A] border border-[#850020] p-6 sm:p-7 text-white shadow-xs">
                 <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
-                    <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-[#10352A] text-[#DFECE5] border border-[#235847] text-xs font-medium mb-2">
-                      <Shield className="w-3.5 h-3.5 text-[#D97757] stroke-[2]" />
+                    <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-[#3A000D] text-[#F1D3DA] border border-[#850020]/40 text-xs font-medium mb-2">
+                      <Shield className="w-3.5 h-3.5 text-[#F1D3DA] stroke-[2]" />
                       <span>Early Dropout Prediction System (EDPS)</span>
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
                       Welcome, Administrator {user?.fullName || ''}
                     </h1>
-                    <p className="text-sm text-[#D1DFD8] mt-1 max-w-2xl leading-relaxed">
+                    <p className="text-sm text-[#E3B4BC] mt-1 max-w-2xl leading-relaxed">
                       Institutional Governance • Monitor student census telemetry, automated dropout risk distributions, and faculty mentoring intervention compliance.
                     </p>
                   </div>
 
-                  {/* Right Analytics Badge */}
-                  <div className="hidden lg:flex items-center space-x-3 bg-[#10352A] border border-[#235847] px-4 py-3 rounded-lg self-start md:self-center">
-                    <div className="w-9 h-9 rounded-md bg-[#174A3A] flex items-center justify-center">
-                      <BrainCircuit className="w-5 h-5 text-[#D97757] stroke-[2]" />
+                  <div className="hidden lg:flex items-center space-x-3 bg-[#3A000D] border border-[#850020]/40 px-4 py-3 rounded-lg self-start md:self-center">
+                    <div className="w-9 h-9 rounded-md bg-[#6D001A] flex items-center justify-center">
+                      <BrainCircuit className="w-5 h-5 text-[#F1D3DA] stroke-[2]" />
                     </div>
                     <div className="text-left">
                       <div className="text-xs font-bold text-white uppercase tracking-wider">Predictive Inference</div>
-                      <div className="text-xs text-[#DFECE5] font-mono">KNN Engine Active</div>
+                      <div className="text-xs text-[#E3B4DA] font-mono">KNN Engine Active</div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* KPI Header with Live Refresh */}
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-base font-bold text-[#252525] dark:text-white">Institutional Key Performance Indicators</h2>
-                  <p className="text-xs text-[#73716B] dark:text-[#9DA39F]">
+                  <h2 className="text-base font-bold text-[#171717]">Institutional Key Performance Indicators</h2>
+                  <p className="text-xs text-[#666666]">
                     Live telemetry across institutional census, ML prediction store, and mentoring plans.
                   </p>
                 </div>
                 <button
                   onClick={loadAnalytics}
                   disabled={analyticsLoading}
-                  className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg border border-[#D2CCC0] dark:border-[#38423E] bg-[#FAF9F5] dark:bg-[#232926] text-xs font-semibold text-[#252525] dark:text-[#E8EAE9] hover:bg-[#EFECE2] dark:hover:bg-[#2C3330] hover:text-[#174A3A] dark:hover:text-[#74D5A4] hover:border-[#174A3A]/50 dark:hover:border-[#74D5A4]/50 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 transition-all shadow-2xs hover:shadow-xs disabled:opacity-50 cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#174A3A]/30"
+                  className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] text-xs font-semibold text-[#171717] hover:bg-[#F7F5F5] hover:text-[#6D001A] hover:border-[#6D001A] hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 transition-all shadow-2xs hover:shadow-xs disabled:opacity-50 cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#6D001A]/30"
                   aria-label="Refresh Data"
                 >
-                  <RotateCcw className={`w-3.5 h-3.5 stroke-[2] transition-transform duration-500 ${analyticsLoading ? 'animate-spin text-[#174A3A] dark:text-[#74D5A4]' : 'group-hover:rotate-180 text-[#5C5A55] dark:text-[#9DA39F] group-hover:text-[#174A3A] dark:group-hover:text-[#74D5A4]'}`} />
+                  <RotateCcw className={`w-3.5 h-3.5 stroke-[2] transition-transform duration-500 ${analyticsLoading ? 'animate-spin text-[#6D001A]' : 'group-hover:rotate-180 text-[#666666] group-hover:text-[#6D001A]'}`} />
                   <span>Refresh Data</span>
                 </button>
               </div>
 
               {analyticsError && (
-                <div className="p-4 rounded-xl bg-[#FAF0F0] border border-[#EABBBB] text-[#B84A4A] text-xs font-medium">
+                <div className="p-4 rounded-xl bg-[#F8E9ED] border border-[#6D001A]/30 text-[#6D001A] text-xs font-medium">
                   {analyticsError}
                 </div>
               )}
 
-              {/* 6 Clean White KPI Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-4">
                 {/* 1: Total Students */}
-                <div className="edps-metric-card p-4 sm:p-5 flex flex-col justify-between min-w-0 group cursor-default">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#73716B] dark:text-[#9DA39F] group-hover:text-[#174A3A] dark:group-hover:text-[#74D5A4] transition-colors truncate flex-1 min-w-0">
-                      Total Students
-                    </span>
-                    <div className="w-9 h-9 rounded-xl bg-[#EBF2EE] dark:bg-[#1A3326] text-[#174A3A] dark:text-[#74D5A4] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#174A3A] group-hover:text-white transition-all duration-200 shadow-2xs">
-                      <Users className="w-4 h-4 stroke-[2]" />
+                <RevealSection delay={0.1}>
+                  <div className="edps-metric-card p-4 sm:p-5 flex flex-col justify-between min-w-0 group cursor-default">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#666666] group-hover:text-[#6D001A] transition-colors truncate flex-1 min-w-0">
+                        Total Students
+                      </span>
+                      <div className="w-9 h-9 rounded-xl bg-[#F8E9ED] text-[#6D001A] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#6D001A] group-hover:text-white transition-all duration-200 shadow-2xs">
+                        <Users className="w-4 h-4 stroke-[2]" />
+                      </div>
+                    </div>
+                    <div className="text-2xl font-black text-[#171717] truncate">
+                      <AnimatedCounter value={analytics?.totalStudents ?? 0} duration={1.5} />
+                    </div>
+                    <div className="text-[11px] text-[#666666] mt-1 truncate">
+                      <span className="font-medium">Institutional Census</span>
                     </div>
                   </div>
-                  <div className="text-2xl font-black text-[#252525] dark:text-white truncate">
-                    {analytics?.totalStudents ?? (analyticsLoading ? '...' : 0)}
-                  </div>
-                  <div className="text-[11px] text-[#73716B] dark:text-[#9DA39F] mt-1 truncate">
-                    <span className="font-medium">Institutional Census</span>
-                  </div>
-                </div>
+                </RevealSection>
 
                 {/* 2: High Risk */}
-                <div className="edps-metric-card card-risk-high p-4 sm:p-5 border-[#E5E1D8] dark:border-[#381E1E] flex flex-col justify-between min-w-0 group cursor-default">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#B84A4A] dark:text-[#FFA3A3] truncate flex-1 min-w-0">
-                      High Risk
-                    </span>
-                    <div className="w-9 h-9 rounded-xl bg-[#FAF0F0] dark:bg-[#381E1E] text-[#B84A4A] dark:text-[#FFA3A3] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#B84A4A] group-hover:text-white transition-all duration-200 shadow-2xs">
-                      <AlertTriangle className="w-4 h-4 stroke-[2]" />
+                <RevealSection delay={0.15}>
+                  <div className="edps-metric-card card-risk-high p-4 sm:p-5 flex flex-col justify-between min-w-0 group cursor-default">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#B84A4A] truncate flex-1 min-w-0">
+                        High Risk
+                      </span>
+                      <div className="w-9 h-9 rounded-xl bg-[#F8E9ED] text-[#B84A4A] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#B84A4A] group-hover:text-white transition-all duration-200 shadow-2xs">
+                        <AlertTriangle className="w-4 h-4 stroke-[2]" />
+                      </div>
+                    </div>
+                    <div className="text-2xl font-black text-[#B84A4A] truncate">
+                      <AnimatedCounter value={analytics?.highRiskStudents ?? analytics?.highRiskPredictionsCount ?? analytics?.riskDistribution?.highRiskCount ?? 0} duration={1.5} />
+                    </div>
+                    <div className="text-[11px] text-[#B84A4A] mt-1 truncate">
+                      <span className="font-semibold">Immediate Attention</span>
                     </div>
                   </div>
-                  <div className="text-2xl font-black text-[#B84A4A] dark:text-[#FFA3A3] truncate">
-                    {analytics?.highRiskStudents ?? analytics?.highRiskPredictionsCount ?? analytics?.riskDistribution?.highRiskCount ?? (analyticsLoading ? '...' : 0)}
-                  </div>
-                  <div className="text-[11px] text-[#B84A4A] dark:text-[#FFA3A3] mt-1 truncate">
-                    <span className="font-semibold">Immediate Attention</span>
-                  </div>
-                </div>
+                </RevealSection>
 
                 {/* 3: Moderate Risk */}
-                <div className="edps-metric-card card-risk-medium p-4 sm:p-5 flex flex-col justify-between min-w-0 group cursor-default">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#C58A2A] dark:text-[#F2BE63] truncate flex-1 min-w-0">
-                      Moderate Risk
-                    </span>
-                    <div className="w-9 h-9 rounded-xl bg-[#FAF4E8] dark:bg-[#332A18] text-[#C58A2A] dark:text-[#F2BE63] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#C58A2A] group-hover:text-white transition-all duration-200 shadow-2xs">
-                      <Activity className="w-4 h-4 stroke-[2]" />
+                <RevealSection delay={0.2}>
+                  <div className="edps-metric-card card-risk-medium p-4 sm:p-5 flex flex-col justify-between min-w-0 group cursor-default">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#C58A2A] truncate flex-1 min-w-0">
+                        Moderate Risk
+                      </span>
+                      <div className="w-9 h-9 rounded-xl bg-[#FAF4E8] text-[#C58A2A] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#C58A2A] group-hover:text-white transition-all duration-200 shadow-2xs">
+                        <Activity className="w-4 h-4 stroke-[2]" />
+                      </div>
+                    </div>
+                    <div className="text-2xl font-black text-[#C58A2A] truncate">
+                      <AnimatedCounter value={analytics?.moderateRiskStudents ?? analytics?.riskDistribution?.mediumRiskCount ?? 0} duration={1.5} />
+                    </div>
+                    <div className="text-[11px] text-[#666666] mt-1 truncate">
+                      <span className="font-medium">Preventive Monitoring</span>
                     </div>
                   </div>
-                  <div className="text-2xl font-black text-[#C58A2A] dark:text-[#F2BE63] truncate">
-                    {analytics?.moderateRiskStudents ?? analytics?.riskDistribution?.mediumRiskCount ?? (analyticsLoading ? '...' : 0)}
-                  </div>
-                  <div className="text-[11px] text-[#73716B] dark:text-[#9DA39F] mt-1 truncate">
-                    <span className="font-medium">Preventive Monitoring</span>
-                  </div>
-                </div>
+                </RevealSection>
 
                 {/* 4: Active Interventions */}
-                <div className="edps-metric-card card-risk-terracotta p-4 sm:p-5 flex flex-col justify-between min-w-0 group cursor-default">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#73716B] dark:text-[#9DA39F] group-hover:text-[#D97757] dark:group-hover:text-[#FFA382] transition-colors truncate flex-1 min-w-0">
-                      Interventions
-                    </span>
-                    <div className="w-9 h-9 rounded-xl bg-[#FDF6F3] dark:bg-[#3D231B] text-[#D97757] dark:text-[#FFA382] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#D97757] group-hover:text-white transition-all duration-200 shadow-2xs">
-                      <HeartHandshake className="w-4 h-4 stroke-[2]" />
+                <RevealSection delay={0.25}>
+                  <div className="edps-metric-card p-4 sm:p-5 flex flex-col justify-between min-w-0 group cursor-default">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#666666] group-hover:text-[#6D001A] transition-colors truncate flex-1 min-w-0">
+                        Interventions
+                      </span>
+                      <div className="w-9 h-9 rounded-xl bg-[#F8E9ED] text-[#6D001A] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#6D001A] group-hover:text-white transition-all duration-200 shadow-2xs">
+                        <HeartHandshake className="w-4 h-4 stroke-[2]" />
+                      </div>
+                    </div>
+                    <div className="text-2xl font-black text-[#171717] truncate">
+                      <AnimatedCounter value={analytics?.activeInterventions ?? analytics?.inProgressInterventions ?? analytics?.totalInterventions ?? 0} duration={1.5} />
+                    </div>
+                    <div className="text-[11px] text-[#666666] mt-1 truncate">
+                      <span className="font-medium">Mentoring Plans</span>
                     </div>
                   </div>
-                  <div className="text-2xl font-black text-[#252525] dark:text-white truncate">
-                    {analytics?.activeInterventions ?? analytics?.inProgressInterventions ?? analytics?.totalInterventions ?? (analyticsLoading ? '...' : 0)}
-                  </div>
-                  <div className="text-[11px] text-[#73716B] dark:text-[#9DA39F] mt-1 truncate">
-                    <span className="font-medium">Mentoring Plans</span>
-                  </div>
-                </div>
+                </RevealSection>
 
                 {/* 5: Recommendations */}
-                <div className="edps-metric-card p-4 sm:p-5 flex flex-col justify-between min-w-0 group cursor-default">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#73716B] dark:text-[#9DA39F] group-hover:text-[#2F6B57] dark:group-hover:text-[#74D5A4] transition-colors truncate flex-1 min-w-0">
-                      Recommendations
-                    </span>
-                    <div className="w-9 h-9 rounded-xl bg-[#FAF9F5] dark:bg-[#232926] text-[#2F6B57] dark:text-[#74D5A4] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#2F6B57] group-hover:text-white transition-all duration-200 shadow-2xs">
-                      <Award className="w-4 h-4 stroke-[2]" />
+                <RevealSection delay={0.3}>
+                  <div className="edps-metric-card p-4 sm:p-5 flex flex-col justify-between min-w-0 group cursor-default">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#666666] group-hover:text-[#6D001A] transition-colors truncate flex-1 min-w-0">
+                        Recommendations
+                      </span>
+                      <div className="w-9 h-9 rounded-xl bg-[#F8E9ED] text-[#6D001A] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#6D001A] group-hover:text-white transition-all duration-200 shadow-2xs">
+                        <Award className="w-4 h-4 stroke-[2]" />
+                      </div>
+                    </div>
+                    <div className="text-2xl font-black text-[#171717] truncate">
+                      <AnimatedCounter value={analytics?.totalRecommendations ?? 0} duration={1.5} />
+                    </div>
+                    <div className="text-[11px] text-[#666666] mt-1 truncate">
+                      <span className="font-medium">Action Strategies</span>
                     </div>
                   </div>
-                  <div className="text-2xl font-black text-[#252525] dark:text-white truncate">
-                    {analytics?.totalRecommendations ?? (analyticsLoading ? '...' : 0)}
-                  </div>
-                  <div className="text-[11px] text-[#73716B] dark:text-[#9DA39F] mt-1 truncate">
-                    <span className="font-medium">Action Strategies</span>
-                  </div>
-                </div>
+                </RevealSection>
 
                 {/* 6: ML Predictions */}
-                <div className="edps-metric-card p-4 sm:p-5 flex flex-col justify-between min-w-0 group cursor-default">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#73716B] dark:text-[#9DA39F] group-hover:text-[#174A3A] dark:group-hover:text-[#74D5A4] transition-colors truncate flex-1 min-w-0">
-                      ML Predictions
-                    </span>
-                    <div className="w-9 h-9 rounded-xl bg-[#EBF2EE] dark:bg-[#1A3326] text-[#174A3A] dark:text-[#74D5A4] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#174A3A] group-hover:text-white transition-all duration-200 shadow-2xs">
-                      <BrainCircuit className="w-4 h-4 stroke-[2]" />
+                <RevealSection delay={0.35}>
+                  <div className="edps-metric-card p-4 sm:p-5 flex flex-col justify-between min-w-0 group cursor-default">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#666666] group-hover:text-[#6D001A] transition-colors truncate flex-1 min-w-0">
+                        ML Predictions
+                      </span>
+                      <div className="w-9 h-9 rounded-xl bg-[#F8E9ED] text-[#6D001A] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#6D001A] group-hover:text-white transition-all duration-200 shadow-2xs">
+                        <BrainCircuit className="w-4 h-4 stroke-[2]" />
+                      </div>
+                    </div>
+                    <div className="text-2xl font-black text-[#171717] truncate">
+                      <AnimatedCounter value={analytics?.predictionsRun ?? analytics?.totalPredictionsCount ?? 0} duration={1.5} />
+                    </div>
+                    <div className="text-[11px] text-[#666666] mt-1 truncate">
+                      <span className="font-medium">KNN Inference Active</span>
                     </div>
                   </div>
-                  <div className="text-2xl font-black text-[#252525] dark:text-white truncate">
-                    {analytics?.predictionsRun ?? analytics?.totalPredictionsCount ?? (analyticsLoading ? '...' : 0)}
-                  </div>
-                  <div className="text-[11px] text-[#73716B] dark:text-[#9DA39F] mt-1 truncate">
-                    <span className="font-medium">KNN Inference Active</span>
-                  </div>
-                </div>
+                </RevealSection>
               </div>
 
-              {/* Charts Grid: Risk Distribution, Department Breakdown & Performance */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className="aurora-card p-6">
                   <div className="flex items-center justify-between mb-4">
                     <div>
-                      <h3 className="text-sm font-bold text-[#252525] dark:text-white">Institutional Dropout Risk Distribution</h3>
-                      <p className="text-xs text-[#73716B] dark:text-[#9DA39F]">Total cohort classification evaluated by ML engine</p>
+                      <h3 className="text-sm font-bold text-[#171717]">Institutional Dropout Risk Distribution</h3>
+                      <p className="text-xs text-[#666666]">Total cohort classification evaluated by ML engine</p>
                     </div>
                   </div>
                   <RiskDistributionChart riskDistribution={analytics?.riskDistribution} />
@@ -390,15 +393,14 @@ export default function AdminDashboard() {
                 <div className="aurora-card p-6">
                   <div className="flex items-center justify-between mb-4">
                     <div>
-                      <h3 className="text-sm font-bold text-[#252525] dark:text-white">Department Enrollment & Risk Breakdown</h3>
-                      <p className="text-xs text-[#73716B] dark:text-[#9DA39F]">Comparative student census and critical dropout cases</p>
+                      <h3 className="text-sm font-bold text-[#171717]">Department Enrollment & Risk Breakdown</h3>
+                      <p className="text-xs text-[#666666]">Comparative student census and critical dropout cases</p>
                     </div>
                   </div>
                   <DepartmentBarChart departmentStats={analytics?.departmentStats} />
                 </div>
               </div>
 
-              {/* Overall Academic Performance Graph for Admin */}
               <div className="aurora-card p-6">
                 <FacultyAcademicPerformanceChart
                   analytics={analytics}
@@ -407,46 +409,44 @@ export default function AdminDashboard() {
                 />
               </div>
 
-              {/* High-Risk Urgent Action Alert Table / Mobile Cards */}
               <div className={`aurora-card overflow-hidden ${
-                (analytics?.urgentHighRiskStudents?.length || 0) > 0 ? 'border-rose-200 dark:border-rose-900/60' : ''
+                (analytics?.urgentHighRiskStudents?.length || 0) > 0 ? 'border-[#6D001A]/20' : ''
               }`}>
-                <div className="px-4 sm:px-6 py-4 border-b border-[#E5E1D8] dark:border-[#2C3330] flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#FAF9F5] dark:bg-[#232926]">
+                <div className="px-4 sm:px-6 py-4 border-b border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#F0EDEDE]">
                   <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-[#B84A4A] dark:text-[#FFA3A3] border border-rose-200 dark:border-rose-900/60 flex items-center justify-center font-bold shrink-0">
+                    <div className="w-8 h-8 rounded-xl bg-[#F8E9ED] text-[#6D001A] border border-[#6D001A]/30 flex items-center justify-center font-bold shrink-0">
                       <AlertTriangle className="w-4 h-4 stroke-[2]" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-[#252525] dark:text-white">
+                      <h3 className="text-sm font-bold text-[#171717]">
                         High Dropout Risk Students Requiring Immediate Intervention
                       </h3>
-                      <p className="text-xs text-[#73716B] dark:text-[#9DA39F]">
+                      <p className="text-xs text-[#666666]">
                         Students crossing critical probability thresholds requiring mentoring or attendance plans
                       </p>
                     </div>
                   </div>
-                  <span className="self-start sm:self-auto text-xs font-bold px-3 py-1 bg-rose-50 dark:bg-rose-950/50 text-[#B84A4A] dark:text-[#FFA3A3] border border-rose-200 dark:border-rose-900/60 rounded-full">
+                  <span className="self-start sm:self-auto text-xs font-bold px-3 py-1 bg-[#F8E9ED] text-[#6D001A] border border-[#6D001A]/30 rounded-full">
                     {analytics?.urgentHighRiskStudents?.length || 0} Critical Cases
                   </span>
                 </div>
 
                 {(!analytics?.urgentHighRiskStudents || analytics.urgentHighRiskStudents.length === 0) ? (
-                  <div className="p-10 text-center text-[#73716B] dark:text-[#9DA39F]">
-                    <CheckCircle className="w-9 h-9 text-[#3F7D5A] dark:text-[#74D5A4] mx-auto mb-2 opacity-90 stroke-[2]" />
-                    <p className="text-sm font-semibold text-[#252525] dark:text-white">No High-Risk Students Detected</p>
-                    <p className="text-xs text-[#73716B] dark:text-[#9DA39F] mt-0.5">All evaluated student cohorts are within stable academic risk thresholds.</p>
+                  <div className="p-10 text-center text-[#666666]">
+                    <CheckCircle className="w-9 h-9 text-[#3F7D5A] mx-auto mb-2 opacity-90 stroke-[2]" />
+                    <p className="text-sm font-semibold text-[#171717]">No High-Risk Students Detected</p>
+                    <p className="text-xs text-[#666666] mt-0.5">All evaluated student cohorts are within stable academic risk thresholds.</p>
                   </div>
                 ) : (
                   <>
-                    {/* Mobile Student Card List (Visible below sm breakpoint) */}
-                    <div className="block sm:hidden divide-y divide-[#E5E1D8] dark:divide-[#2C3330] p-4 space-y-3">
+                    <div className="block sm:hidden divide-y divide-[#E5E5E5] p-4 space-y-3">
                       {analytics.urgentHighRiskStudents.map((s) => (
                         <div key={s.studentId} className="pt-3 first:pt-0 space-y-2">
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <div className="font-bold text-xs text-[#252525] dark:text-white">{s.fullName}</div>
-                              <div className="text-[10px] text-[#73716B] dark:text-[#9DA39F] font-mono">{s.enrollmentNumber}</div>
-                              <div className="text-[11px] text-[#73716B] dark:text-[#9DA39F] mt-0.5">{s.departmentName || 'General'} • Sem {s.semester || 'N/A'}</div>
+                              <div className="font-bold text-xs text-[#171717]">{s.fullName}</div>
+                              <div className="text-[10px] text-[#666666] font-mono">{s.enrollmentNumber}</div>
+                              <div className="text-[11px] text-[#666666] mt-0.5">{s.departmentName || 'General'} • Sem {s.semester || 'N/A'}</div>
                             </div>
                             <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold badge-high-risk shrink-0">
                               {formatRiskProbability(s.dropoutRiskProbability)} Risk
@@ -455,17 +455,17 @@ export default function AdminDashboard() {
                           <div className="flex flex-wrap gap-1">
                             {s.primaryRiskFactors && s.primaryRiskFactors.length > 0 ? (
                               s.primaryRiskFactors.map((rf, idx) => (
-                                <span key={idx} className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-[#FAF9F5] dark:bg-[#232926] text-[#73716B] dark:text-[#9DA39F] border border-[#E5E1D8] dark:border-[#2C3330]">
+                                <span key={idx} className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-[#FFFFFF] text-[#666666] border border-[#E5E5E5]">
                                   {rf}
                                 </span>
                               ))
                             ) : (
-                              <span className="text-[10px] text-[#73716B] dark:text-[#9DA39F] italic">Multi-factor deficiency</span>
+                              <span className="text-[10px] text-[#666666] italic">Multi-factor deficiency</span>
                             )}
                           </div>
                           <button
                             onClick={() => handleOpenIntervention(s)}
-                            className="w-full flex items-center justify-center space-x-1.5 py-2.5 rounded-xl bg-[#174A3A] hover:bg-[#1E5846] text-white text-xs font-semibold shadow-xs cursor-pointer min-h-[44px]"
+                            className="w-full flex items-center justify-center space-x-1.5 py-2.5 rounded-xl bg-[#6D001A] hover:bg-[#850020] text-white text-xs font-semibold shadow-xs cursor-pointer min-h-[44px]"
                           >
                             <PlusCircle className="w-3.5 h-3.5" />
                             <span>Initiate Intervention</span>
@@ -474,10 +474,9 @@ export default function AdminDashboard() {
                       ))}
                     </div>
 
-                    {/* Desktop Full Table (Visible sm and above) */}
                     <div className="hidden sm:block overflow-x-auto">
-                      <table className="w-full text-left text-xs text-[#252525] dark:text-[#EBE8E1]">
-                        <thead className="bg-[#FAF9F5] dark:bg-[#1E2321] text-[11px] uppercase tracking-wider text-[#73716B] dark:text-[#9DA39F] border-b border-[#E5E1D8] dark:border-[#2C3330]">
+                      <table className="w-full text-left text-xs text-[#171717]">
+                        <thead className="bg-[#F0EDEE] text-[11px] uppercase tracking-wider text-[#666666] border-b border-[#E5E5E5]">
                           <tr>
                             <th className="px-6 py-3 font-semibold">Student Name & PRN</th>
                             <th className="px-4 py-3 font-semibold">Department / Sem</th>
@@ -486,16 +485,16 @@ export default function AdminDashboard() {
                             <th className="px-6 py-3 font-semibold text-right">Action</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E5E1D8] dark:divide-[#2C3330] bg-white dark:bg-[#1C201E]">
+                        <tbody className="divide-y divide-[#E5E5E5] bg-[#FFFFFF]">
                           {analytics.urgentHighRiskStudents.map((s) => (
-                            <tr key={s.studentId} className="hover:bg-[#FAF9F5] dark:hover:bg-[#232926] transition-colors group">
+                            <tr key={s.studentId} className="hover:bg-[#F0EDEE] transition-colors group">
                               <td className="px-6 py-3.5">
-                                <div className="font-bold text-[#252525] dark:text-white group-hover:text-[#174A3A] dark:group-hover:text-[#74D5A4] transition-colors">{s.fullName}</div>
-                                <div className="text-[11px] text-[#73716B] dark:text-[#9DA39F] font-mono">{s.enrollmentNumber}</div>
+                                <div className="font-bold text-[#171717] group-hover:text-[#6D001A] transition-colors">{s.fullName}</div>
+                                <div className="text-[11px] text-[#666666] font-mono">{s.enrollmentNumber}</div>
                               </td>
                               <td className="px-4 py-3.5">
-                                <span className="font-semibold text-[#252525] dark:text-white">{s.departmentName || 'General'}</span>
-                                <div className="text-[11px] text-[#73716B] dark:text-[#9DA39F]">Semester {s.semester || 'N/A'}</div>
+                                <span className="font-semibold text-[#171717]">{s.departmentName || 'General'}</span>
+                                <div className="text-[11px] text-[#666666]">Semester {s.semester || 'N/A'}</div>
                               </td>
                               <td className="px-4 py-3.5">
                                 <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold badge-high-risk shadow-2xs">
@@ -508,20 +507,20 @@ export default function AdminDashboard() {
                                     s.primaryRiskFactors.map((rf, idx) => (
                                       <span
                                         key={idx}
-                                        className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#FAF9F5] dark:bg-[#232926] text-[#73716B] dark:text-[#9DA39F] border border-[#E5E1D8] dark:border-[#2C3330] group-hover:border-[#C5BFB2] transition-colors"
+                                        className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#FFFFFF] text-[#666666] border border-[#E5E5E5] group-hover:border-[#C4C4C4] transition-colors"
                                       >
                                         {rf}
                                       </span>
                                     ))
                                   ) : (
-                                    <span className="text-[11px] text-[#73716B] dark:text-[#9DA39F] italic">Multi-factor academic deficiency</span>
+                                    <span className="text-[11px] text-[#666666] italic">Multi-factor academic deficiency</span>
                                   )}
                                 </div>
                               </td>
                               <td className="px-6 py-3.5 text-right">
                                 <button
                                   onClick={() => handleOpenIntervention(s)}
-                                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#174A3A] hover:bg-[#1E5846] text-white text-xs font-semibold hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 transition-all shadow-xs hover:shadow-sm cursor-pointer min-h-[36px]"
+                                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#6D001A] hover:bg-[#850020] text-white text-xs font-semibold hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 transition-all shadow-xs hover:shadow-sm cursor-pointer min-h-[36px]"
                                 >
                                   <PlusCircle className="w-3.5 h-3.5 stroke-[2]" />
                                   <span>Intervene</span>
@@ -536,91 +535,88 @@ export default function AdminDashboard() {
                 )}
               </div>
 
-              {/* Support Modules: Recommendations & Active Interventions */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* AI Recommendations Panel */}
                 <div className="aurora-card p-6 space-y-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-[#E5E1D8] dark:border-[#2C3330]">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                     <div className="flex items-center space-x-2.5">
-                      <div className="p-2 rounded-xl bg-[#174A3A] dark:bg-[#204E3E] text-white shadow-2xs">
-                        <Sparkles className="w-4 h-4 text-[#DFECE5] stroke-[2]" />
+                      <div className="p-2 rounded-xl bg-[#6D001A] text-white shadow-2xs">
+                        <Sparkles className="w-4 h-4 text-[#F8E9ED] stroke-[2]" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-[#252525] dark:text-white">Institutional AI Recommendations</h3>
-                        <p className="text-[11px] text-[#73716B] dark:text-[#9DA39F]">Data-driven early intervention strategies</p>
+                        <h3 className="text-sm font-bold text-[#171717]">Institutional AI Recommendations</h3>
+                        <p className="text-[11px] text-[#666666]">Data-driven early intervention strategies</p>
                       </div>
                     </div>
-                    <span className="text-xs font-bold text-[#174A3A] dark:text-[#74D5A4] bg-[#EBF2EE] dark:bg-[#1A3329] border border-[#D5E3DB] dark:border-[#2C5242] px-2.5 py-0.5 rounded-full">
+                    <span className="text-xs font-bold text-[#6D001A] bg-[#F8E9ED] border border-[#6D001A]/30 px-2.5 py-0.5 rounded-full">
                       Automated Insights
                     </span>
                   </div>
 
                   <div className="space-y-3 pt-1">
-                    <div className="p-3.5 rounded-xl bg-[#FAF9F5] dark:bg-[#232926] border border-[#E5E1D8] dark:border-[#2C3330] flex items-center justify-between shadow-2xs">
+                    <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E5E5E5] flex items-center justify-between shadow-2xs">
                       <div className="flex items-center space-x-3">
-                        <div className="w-8 h-8 rounded-lg bg-[#FAF4E8] dark:bg-[#332A18] text-[#C58A2A] dark:text-[#F2BE63] flex items-center justify-center font-bold text-xs">
+                        <div className="w-8 h-8 rounded-lg bg-[#FAF4E8] text-[#C58A2A] flex items-center justify-center font-bold text-xs">
                           <Calendar className="w-4 h-4 stroke-[2]" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-[#252525] dark:text-white">Attendance Monitoring Plan</div>
-                          <div className="text-[11px] text-[#73716B] dark:text-[#9DA39F]">Cohort attendance falling below 75% threshold</div>
+                          <div className="text-xs font-bold text-[#171717]">Attendance Monitoring Plan</div>
+                          <div className="text-[11px] text-[#666666]">Cohort attendance falling below 75% threshold</div>
                         </div>
                       </div>
-                      <span className="text-xs font-bold text-[#D97757] dark:text-[#FFA382]">Priority High</span>
+                      <span className="text-xs font-bold text-[#850020]">Priority High</span>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-[#FAF9F5] dark:bg-[#232926] border border-[#E5E1D8] dark:border-[#2C3330] flex items-center justify-between shadow-2xs">
+                    <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E5E5E5] flex items-center justify-between shadow-2xs">
                       <div className="flex items-center space-x-3">
-                        <div className="w-8 h-8 rounded-lg bg-[#FDF6F3] dark:bg-[#3D231B] text-[#D97757] dark:text-[#FFA382] flex items-center justify-center font-bold text-xs">
+                        <div className="w-8 h-8 rounded-lg bg-[#F8E9ED] text-[#6D001A] flex items-center justify-center font-bold text-xs">
                           <HeartHandshake className="w-4 h-4 stroke-[2]" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-[#252525] dark:text-white">Academic Mentoring Support</div>
-                          <div className="text-[11px] text-[#73716B] dark:text-[#9DA39F]">Assign faculty mentors for remedial subject reviews</div>
+                          <div className="text-xs font-bold text-[#171717]">Academic Mentoring Support</div>
+                          <div className="text-[11px] text-[#666666]">Assign faculty mentors for remedial subject reviews</div>
                         </div>
                       </div>
-                      <span className="text-xs font-bold text-[#174A3A] dark:text-[#74D5A4]">Active</span>
+                      <span className="text-xs font-bold text-[#6D001A]">Active</span>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-[#FAF9F5] dark:bg-[#232926] border border-[#E5E1D8] dark:border-[#2C3330] flex items-center justify-between shadow-2xs">
+                    <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E5E5E5] flex items-center justify-between shadow-2xs">
                       <div className="flex items-center space-x-3">
-                        <div className="w-8 h-8 rounded-lg bg-[#EBF2EE] dark:bg-[#1A3326] text-[#3F7D5A] dark:text-[#74D5A4] flex items-center justify-center font-bold text-xs">
+                        <div className="w-8 h-8 rounded-lg bg-[#F0EDEE] text-[#3F7D5A] flex items-center justify-center font-bold text-xs">
                           <CheckSquare className="w-4 h-4 stroke-[2]" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-[#252525] dark:text-white">Socioeconomic Advisory</div>
-                          <div className="text-[11px] text-[#73716B] dark:text-[#9DA39F]">Fee concession and scholarship guidance checks</div>
+                          <div className="text-xs font-bold text-[#171717]">Socioeconomic Advisory</div>
+                          <div className="text-[11px] text-[#666666]">Fee concession and scholarship guidance checks</div>
                         </div>
                       </div>
-                      <span className="text-xs font-bold text-[#3F7D5A] dark:text-[#74D5A4]">Recommended</span>
+                      <span className="text-xs font-bold text-[#3F7D5A]">Recommended</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Recent Activity Timeline */}
                 <div className="aurora-card p-6 space-y-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-[#E5E1D8] dark:border-[#2C3330]">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                     <div className="flex items-center space-x-2.5">
-                      <div className="p-2 rounded-xl bg-[#FAF9F5] dark:bg-[#232926] text-[#174A3A] dark:text-[#74D5A4] border border-[#E5E1D8] dark:border-[#2C3330]">
+                      <div className="p-2 rounded-xl bg-[#FFFFFF] text-[#6D001A] border border-[#E5E5E5]">
                         <History className="w-4 h-4 stroke-[2]" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-[#252525] dark:text-white">Recent System Activity</h3>
-                        <p className="text-[11px] text-[#73716B] dark:text-[#9DA39F]">Traceable audit ledger entries</p>
+                        <h3 className="text-sm font-bold text-[#171717]">Recent System Activity</h3>
+                        <p className="text-[11px] text-[#666666]">Traceable audit ledger entries</p>
                       </div>
                     </div>
                     <button
                       onClick={() => setActiveTab('audit')}
-                      className="text-xs font-semibold text-[#174A3A] dark:text-[#74D5A4] hover:text-[#2F6B57] dark:hover:text-[#A3E5C2] cursor-pointer"
+                      className="text-xs font-semibold text-[#6D001A] hover:text-[#850020] cursor-pointer"
                     >
                       View All Logs
                     </button>
                   </div>
 
                   {(!analytics?.recentActivities || analytics.recentActivities.length === 0) ? (
-                    <div className="p-8 text-center text-[#73716B] dark:text-[#9DA39F] text-xs flex flex-col items-center justify-center space-y-1">
-                      <History className="w-7 h-7 text-[#73716B] dark:text-[#9DA39F] mb-1 opacity-60 stroke-[1.8]" />
-                      <span className="font-semibold text-[#252525] dark:text-white">No Recent Activity</span>
+                    <div className="p-8 text-center text-[#666666] text-xs flex flex-col items-center justify-center space-y-1">
+                      <History className="w-7 h-7 text-[#666666] mb-1 opacity-60 stroke-[1.8]" />
+                      <span className="font-semibold text-[#171717]">No Recent Activity</span>
                       <span>System activity events will stream here automatically.</span>
                     </div>
                   ) : (
@@ -628,18 +624,18 @@ export default function AdminDashboard() {
                       {analytics.recentActivities.slice(0, 4).map((act) => (
                         <div
                           key={act.id}
-                          className="flex items-start justify-between p-3 rounded-xl bg-[#FAF9F5] dark:bg-[#232926] border border-[#E5E1D8] dark:border-[#2C3330] text-xs"
+                          className="flex items-start justify-between p-3 rounded-xl bg-[#FFFFFF] border border-[#E5E5E5] text-xs"
                         >
                           <div className="flex items-start space-x-2.5">
-                            <div className="w-2 h-2 rounded-full bg-[#174A3A] dark:bg-[#74D5A4] mt-1.5 shrink-0" />
+                            <div className="w-2 h-2 rounded-full bg-[#6D001A] mt-1.5 shrink-0" />
                             <div>
-                              <div className="font-semibold text-[#252525] dark:text-white">{act.description}</div>
-                              <span className="text-[10px] uppercase font-bold text-[#73716B] dark:text-[#9DA39F] bg-white dark:bg-[#1C201E] px-1.5 py-0.5 rounded border border-[#E5E1D8] dark:border-[#2C3330] mt-0.5 inline-block">
+                              <div className="font-semibold text-[#171717]">{act.description}</div>
+                              <span className="text-[10px] uppercase font-bold text-[#666666] bg-[#FFFFFF] px-1.5 py-0.5 rounded border border-[#E5E5E5] mt-0.5 inline-block">
                                 {act.type || 'EVENT'}
                               </span>
                             </div>
                           </div>
-                          <div className="text-[11px] text-[#73716B] dark:text-[#8C938E] whitespace-nowrap ml-2">
+                          <div className="text-[11px] text-[#666666] whitespace-nowrap ml-2">
                             {act.timestamp ? new Date(act.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Just now'}
                           </div>
                         </div>
@@ -651,49 +647,46 @@ export default function AdminDashboard() {
             </div>
           )}
 
-          {/* Tab: Student Directory */}
           {(activeTab === 'students' || activeTab === 'directory') && (
             <div className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <h2 className="text-lg font-extrabold text-[#252525] dark:text-white">Institutional Student Directory</h2>
-                  <p className="text-xs text-[#73716B] dark:text-[#9DA39F]">
+                  <h2 className="text-lg font-extrabold text-[#171717]">Institutional Student Directory</h2>
+                  <p className="text-xs text-[#666666]">
                     Filter by Department, Course, Semester, or Division to inspect class-level performance.
                   </p>
                 </div>
                 <button
                   onClick={() => setActiveTab('add-student')}
-                  className="inline-flex items-center justify-center space-x-1.5 px-4 py-2 rounded-xl bg-[#174A3A] hover:bg-[#1E5846] text-white text-xs font-semibold shadow-xs cursor-pointer w-full sm:w-auto shrink-0 min-h-[40px]"
+                  className="inline-flex items-center justify-center space-x-1.5 px-4 py-2 rounded-xl bg-[#6D001A] hover:bg-[#850020] text-white text-xs font-semibold shadow-xs cursor-pointer w-full sm:w-auto shrink-0 min-h-[40px]"
                 >
                   <UserPlus className="w-4 h-4" />
                   <span>Add Student</span>
                 </button>
               </div>
-
               <StudentDirectory allowFullEdit={true} onEditFull={handleFullEdit} />
             </div>
           )}
 
-          {/* Tab: Faculty Directory */}
           {(activeTab === 'faculty' || activeTab === 'users') && (
             <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between bg-white dark:bg-[#1C201E] border border-[#E5E1D8] dark:border-[#2C3330] rounded-2xl p-4 shadow-xs gap-3">
+              <div className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl p-4 shadow-xs gap-3">
                 <div className="flex items-center space-x-3">
-                  <div className="p-2.5 rounded-xl bg-[#EBF2EE] dark:bg-[#1A3326] text-[#174A3A] dark:text-[#74D5A4]">
+                  <div className="p-2.5 rounded-xl bg-[#F8E9ED] text-[#6D001A]">
                     <BookOpen className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold text-[#252525] dark:text-white uppercase tracking-wider">
+                    <h3 className="text-xs font-bold text-[#171717] uppercase tracking-wider">
                       Subject-Level Faculty Assignments
                     </h3>
-                    <p className="text-[11px] text-[#73716B] dark:text-[#9DA39F]">
+                    <p className="text-[11px] text-[#666666]">
                       Assign specific courses and subjects to faculty mentors (Program + Division + Semester + Subject).
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => setActiveTab('faculty-assignments')}
-                  className="px-4 py-2 rounded-xl bg-[#174A3A] hover:bg-[#1E5846] text-white text-xs font-bold shadow-xs cursor-pointer flex items-center space-x-1.5 self-start sm:self-center"
+                  className="px-4 py-2 rounded-xl bg-[#6D001A] hover:bg-[#850020] text-white text-xs font-bold shadow-xs cursor-pointer flex items-center space-x-1.5 self-start sm:self-center"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>Manage Subject Assignments</span>
@@ -703,38 +696,34 @@ export default function AdminDashboard() {
             </div>
           )}
 
-          {/* Tab: Faculty Subject Teaching Assignments */}
           {activeTab === 'faculty-assignments' && (
             <div className="space-y-4">
               <FacultySubjectAssignmentManager />
             </div>
           )}
 
-          {/* Tab: Attendance Governance (Strictly View-Only) */}
           {activeTab === 'attendance' && (
             <div className="space-y-4">
               <AdminAttendanceViewer />
             </div>
           )}
 
-          {/* Tab: Add Student Form */}
           {(activeTab === 'add-student' || activeTab === 'register') && (
             <div className="space-y-4">
-              <div className="bg-white dark:bg-[#1C201E] border border-[#E5E1D8] dark:border-[#2C3330] rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="font-bold text-[#252525] dark:text-white text-base">New Student Registration Form</h3>
-                  <p className="text-xs text-[#73716B] dark:text-[#9DA39F]">
+                  <h3 className="font-bold text-[#171717] text-base">New Student Registration Form</h3>
+                  <p className="text-xs text-[#666666]">
                     Enroll student with department, course, semester, division, and socioeconomic factors.
                   </p>
                 </div>
                 <button
                   onClick={() => setActiveTab('students')}
-                  className="px-3.5 py-1.5 rounded-xl border border-[#E5E1D8] dark:border-[#2C3330] text-[#73716B] dark:text-[#9DA39F] text-xs font-bold hover:bg-[#FAF9F5] dark:hover:bg-[#232926] cursor-pointer self-start sm:self-center shrink-0 min-h-[40px]"
+                  className="px-3.5 py-1.5 rounded-xl border border-[#E5E5E5] text-[#666666] text-xs font-bold hover:bg-[#F7F5F5] cursor-pointer self-start sm:self-center shrink-0 min-h-[40px]"
                 >
                   Back to Directory
                 </button>
               </div>
-
               <StudentForm
                 mode="admin-create"
                 onSuccess={() => {
@@ -747,38 +736,35 @@ export default function AdminDashboard() {
             </div>
           )}
 
-          {/* Tab: Add Faculty */}
           {activeTab === 'add-faculty' && (
             <div className="space-y-4">
-              <div className="bg-white dark:bg-[#1C201E] border border-[#E5E1D8] dark:border-[#2C3330] rounded-2xl p-6 shadow-xs max-w-xl mx-auto text-center space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#EBF2EE] dark:bg-[#1A3326] text-[#174A3A] dark:text-[#74D5A4] flex items-center justify-center mx-auto">
+              <div className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl p-6 shadow-xs max-w-xl mx-auto text-center space-y-4">
+                <div className="w-12 h-12 rounded-2xl bg-[#F8E9ED] text-[#6D001A] flex items-center justify-center mx-auto">
                   <UserPlus className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#252525] dark:text-white">Register Faculty & Assign Class</h3>
-                  <p className="text-xs text-[#73716B] dark:text-[#9DA39F] mt-1">
+                  <h3 className="text-base font-bold text-[#171717]">Register Faculty & Assign Class</h3>
+                  <p className="text-xs text-[#666666] mt-1">
                     Create a new faculty mentor account with designated departmental class responsibility.
                   </p>
                 </div>
                 <button
                   onClick={() => setShowAddFacultyModal(true)}
-                  className="px-5 py-2.5 rounded-xl bg-[#174A3A] hover:bg-[#1E5846] text-white text-xs font-semibold shadow-xs"
+                  className="px-5 py-2.5 rounded-xl bg-[#6D001A] hover:bg-[#850020] text-white text-xs font-semibold shadow-xs"
                 >
                   Open Faculty Registration Modal
                 </button>
               </div>
-
               <FacultyDirectory onOpenAddFaculty={() => setShowAddFacultyModal(true)} />
             </div>
           )}
 
-          {/* Tab: Add Department & Academic Structure */}
           {(activeTab === 'add-department' || activeTab === 'structure') && (
             <div className="space-y-4">
-              <div className="bg-white dark:bg-[#1C201E] border border-[#E5E1D8] dark:border-[#2C3330] rounded-2xl p-5 shadow-xs flex items-center justify-between">
+              <div className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl p-5 shadow-xs flex items-center justify-between">
                 <div>
-                  <h2 className="text-base font-bold text-[#252525] dark:text-white">Academic Departments & Structure</h2>
-                  <p className="text-xs text-[#73716B] dark:text-[#9DA39F]">
+                  <h2 className="text-base font-bold text-[#171717]">Academic Departments & Structure</h2>
+                  <p className="text-xs text-[#666666]">
                     Manage institutional departments, courses, semesters, and class divisions.
                   </p>
                 </div>
@@ -787,16 +773,15 @@ export default function AdminDashboard() {
             </div>
           )}
 
-          {/* Tab 3: Full Edit Student Form (Admin) */}
           {activeTab === 'edit-student' && editingStudentData && (
             <div className="space-y-4">
-              <div className="bg-white dark:bg-[#1C201E] border border-[#E5E1D8] dark:border-[#2C3330] rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="font-bold text-[#252525] dark:text-white text-base break-words">
+                  <h3 className="font-bold text-[#171717] text-base break-words">
                     Editing Student Profile: {editingStudentData.fullName}
                   </h3>
-                  <p className="text-xs text-[#73716B] dark:text-[#9DA39F]">
-                    Enrollment: <strong className="font-mono text-[#252525] dark:text-white break-anywhere">{editingStudentData.enrollmentNumber}</strong>
+                  <p className="text-xs text-[#666666]">
+                    Enrollment: <strong className="font-mono text-[#171717] break-anywhere">{editingStudentData.enrollmentNumber}</strong>
                   </p>
                 </div>
                 <button
@@ -804,7 +789,7 @@ export default function AdminDashboard() {
                     setEditingStudentData(null);
                     setActiveTab('students');
                   }}
-                  className="inline-flex items-center justify-center space-x-1.5 px-3.5 py-1.5 rounded-xl border border-[#E5E1D8] dark:border-[#2C3330] text-[#73716B] dark:text-[#9DA39F] text-xs font-bold hover:bg-[#FAF9F5] dark:hover:bg-[#232926] cursor-pointer self-start sm:self-center shrink-0 min-h-[40px]"
+                  className="inline-flex items-center justify-center space-x-1.5 px-3.5 py-1.5 rounded-xl border border-[#E5E5E5] text-[#666666] text-xs font-bold hover:bg-[#F7F5F5] cursor-pointer self-start sm:self-center shrink-0 min-h-[40px]"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Return to Directory</span>
@@ -828,24 +813,20 @@ export default function AdminDashboard() {
             </div>
           )}
 
-          {/* Tab: Reports & Export */}
           {activeTab === 'reports' && (
             <ReportCenter userRole="ADMIN" />
           )}
 
-          {/* Tab: Audit Logs */}
           {activeTab === 'audit' && (
             <AuditLogViewer />
           )}
 
-          {/* Tab: System Settings */}
           {activeTab === 'settings' && (
             <SystemSettingsPanel />
           )}
         </main>
       </div>
 
-      {/* Intervention Modal for Urgent High Risk Students */}
       {interventionModalOpen && (
         <InterventionCreateModal
           isOpen={interventionModalOpen}
@@ -860,7 +841,6 @@ export default function AdminDashboard() {
         />
       )}
 
-      {/* Faculty Registration Modal */}
       <FacultyManagementModal
         isOpen={showAddFacultyModal}
         onClose={() => setShowAddFacultyModal(false)}
@@ -869,3 +849,5 @@ export default function AdminDashboard() {
     </div>
   );
 }
+
+

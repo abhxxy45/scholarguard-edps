@@ -226,8 +226,10 @@ public class PredictionServiceImpl implements PredictionService {
                 .orElseThrow(() -> new ResourceNotFoundException("Student", "id", studentId));
 
         MLPrediction latest = mlPredictionRepository.findFirstByStudentIdOrderByPredictionDateDesc(studentId)
-                .orElseThrow(() -> new ResourceNotFoundException("MLPrediction", "studentId", studentId));
-
+                .orElse(null);
+        if (latest == null) {
+            return null;
+        }
         return mapToPredictionResponseDTO(latest);
     }
 

@@ -214,7 +214,15 @@ public class DashboardServiceImpl implements DashboardService {
             map.put("entityName", al.getEntityName());
             map.put("details", al.getDetails());
             map.put("timestamp", al.getTimestamp());
-            map.put("username", al.getUser() != null ? al.getUser().getUsername() : "System");
+            String username = "System";
+            try {
+                if (al.getUser() != null) {
+                    username = al.getUser().getUsername();
+                }
+            } catch (javax.persistence.EntityNotFoundException e) {
+                username = "Unknown";
+            }
+            map.put("username", username);
             activities.add(map);
         }
         dto.setRecentActivities(activities);

@@ -15,8 +15,8 @@ ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend)
 export default function AcademicProgressionBarChart({ semesterResults = [] }) {
   if (!semesterResults || semesterResults.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center h-64 text-xs text-[#73716B] dark:text-[#9DA39F] space-y-1">
-        <span className="font-semibold text-[#52504B] dark:text-[#B8B4AA]">No Semester Results Recorded</span>
+      <div className="flex flex-col items-center justify-center h-64 text-xs text-[#666666] text-[#666666] space-y-1">
+        <span className="font-semibold text-[#52504B] text-[#666666]">No Semester Results Recorded</span>
         <span>Semester grade points will appear here once examinations are completed</span>
       </div>
     );
@@ -33,8 +33,8 @@ export default function AcademicProgressionBarChart({ semesterResults = [] }) {
       {
         label: 'SGPA (Term GPA)',
         data: sgpaData,
-        backgroundColor: '#174A3A',
-        borderColor: '#10352A',
+        backgroundColor: '#6D001A',
+        borderColor: '#3A000D',
         borderWidth: 1,
         borderRadius: 6,
         maxBarThickness: 42
@@ -42,8 +42,8 @@ export default function AcademicProgressionBarChart({ semesterResults = [] }) {
       {
         label: 'CGPA (Cumulative GPA)',
         data: cgpaData,
-        backgroundColor: '#D97757',
-        borderColor: '#BF6345',
+        backgroundColor: '#850020',
+        borderColor: '#6D001A',
         borderWidth: 1,
         borderRadius: 6,
         maxBarThickness: 42
@@ -61,14 +61,14 @@ export default function AcademicProgressionBarChart({ semesterResults = [] }) {
           boxWidth: 12,
           padding: 14,
           font: { size: 11, weight: '600', family: 'Inter, system-ui' },
-          color: '#73716B'
+          color: '#666666'
         }
       },
       tooltip: {
-        backgroundColor: '#174A3A',
+        backgroundColor: '#6D001A',
         titleColor: '#FFFFFF',
-        bodyColor: '#DFECE5',
-        borderColor: '#1E5846',
+        bodyColor: '#F8E9ED',
+        borderColor: '#850020',
         borderWidth: 1,
         padding: 10,
         cornerRadius: 8,
@@ -86,13 +86,13 @@ export default function AcademicProgressionBarChart({ semesterResults = [] }) {
     scales: {
       x: {
         grid: { display: false },
-        ticks: { font: { size: 11, weight: '600' }, color: '#73716B' }
+        ticks: { font: { size: 11, weight: '600' }, color: '#666666' }
       },
       y: {
         beginAtZero: true,
         max: 10,
-        grid: { color: '#E5E1D8' },
-        ticks: { stepSize: 2, font: { size: 10 }, color: '#73716B' }
+        grid: { color: '#E5E5E5' },
+        ticks: { stepSize: 2, font: { size: 10 }, color: '#666666' }
       }
     }
   };
@@ -103,3 +103,5 @@ export default function AcademicProgressionBarChart({ semesterResults = [] }) {
     </div>
   );
 }
+
+
