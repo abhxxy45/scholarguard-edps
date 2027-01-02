@@ -39,6 +39,7 @@ export default function Login({ defaultRole = null }) {
       if (user.role === 'ADMIN') navigate('/admin', { replace: true });
       else if (user.role === 'FACULTY') navigate('/faculty', { replace: true });
       else if (user.role === 'STUDENT') navigate('/student', { replace: true });
+      else if (user.role === 'EXAMINER') navigate('/examiner', { replace: true });
     }
   }, [isAuthenticated, user, navigate]);
 
@@ -61,9 +62,12 @@ export default function Login({ defaultRole = null }) {
   const [facultyFullName, setFacultyFullName] = useState('');
   const [facultyIdNumber, setFacultyIdNumber] = useState('');
 
-  const [adminLoginId, setAdminLoginId] = useState('');
+const [adminLoginId, setAdminLoginId] = useState('');
   const [adminPassword, setAdminPassword] = useState('');
   const [showAdminPassword, setShowAdminPassword] = useState(false);
+  const [examinerLoginId, setExaminerLoginId] = useState('');
+  const [examinerPassword, setExaminerPassword] = useState('');
+  const [showExaminerPassword, setShowExaminerPassword] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -126,6 +130,17 @@ export default function Login({ defaultRole = null }) {
         navigate('/admin', { replace: true });
         return;
       }
+    } else if (activeRole === 'EXAMINER') {
+      if (!examinerLoginId.trim() || !examinerPassword) {
+        setError('Please provide your Examiner Login ID and Password.');
+        setLoading(false);
+        return;
+      }
+      result = await loginExaminer(examinerLoginId, examinerPassword);
+      if (result.success) {
+        navigate('/examiner', { replace: true });
+        return;
+      }
     }
 
     setLoading(false);
@@ -180,10 +195,11 @@ export default function Login({ defaultRole = null }) {
     }
   };
 
-  const roleConfig = {
+const roleConfig = {
     STUDENT: { icon: GraduationCap, brand: '#6D001A', label: 'Student Portal', subtitle: 'Full Name + Roll Number' },
     FACULTY: { icon: Award, brand: '#850020', label: 'Faculty Portal', subtitle: 'Full Name + Faculty ID' },
     ADMIN: { icon: Shield, brand: '#171717', label: 'Admin Portal', subtitle: 'Login ID + Password' },
+    EXAMINER: { icon: Shield, brand: '#6D001A', label: 'Examiner Portal', subtitle: 'Login ID + Password' },
   };
 
   return (
@@ -297,6 +313,19 @@ export default function Login({ defaultRole = null }) {
             >
               <Shield className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">Admin</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleRoleChange('EXAMINER')}
+              className={`flex items-center justify-center space-x-1.5 py-2 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                activeRole === 'EXAMINER'
+                  ? 'bg-[#6D001A] text-white shadow-xs'
+                  : 'text-[#666666] hover:text-[#171717]'
+              }`}
+            >
+              <Eye className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">Examiner</span>
             </button>
           </motion.div>
 
@@ -465,6 +494,7 @@ export default function Login({ defaultRole = null }) {
                         setForgotError(null);
                         setForgotMessage(null);
                         setResetToken('');
+
                       }}
                       className="text-xs font-medium text-[#6D001A] hover:text-[#850020] transition-colors"
                     >
@@ -507,6 +537,80 @@ export default function Login({ defaultRole = null }) {
                     ) : (
                       <>
                         <span>Enter Governance Console</span>
+                        <ArrowRight className="w-4 h-4 text-[#F8E9ED]" />
+                      </>
+                    )}
+                  </button>
+                </div>
+              </>
+            )}
+
+            {activeRole === 'EXAMINER' && (
+              <>
+                <div>
+                  <label className="block text-xs font-semibold text-[#666666] uppercase tracking-wider mb-1.5">
+                    Examiner Login ID
+                  </label>
+                  <div className="relative rounded-lg">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#666666]">
+                      <User className="w-4 h-4" />
+                    </div>
+                    <input
+                      type="text"
+                      value={examinerLoginId}
+                      onChange={(e) => setExaminerLoginId(e.target.value)}
+                      placeholder="e.g. EXM101"
+                      className="block w-full pl-10 pr-3.5 py-2.5 bg-[#FFFFFF] border border-[#E5E5E5] rounded-xl text-xs text-[#171717] placeholder-[#666666] focus:border-[#6D001A] focus:ring-1 focus:ring-[#6D001A] transition-all"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="block text-xs font-semibold text-[#666666] uppercase tracking-wider">
+                      Password
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowExaminerPassword(!showExaminerPassword);
+                        setError(null);
+                      }}
+                      className="text-xs font-medium text-[#6D001A] hover:text-[#850020] transition-colors"
+                    >
+                      {showExaminerPassword ? 'Hide' : 'Show'}
+                    </button>
+                  </div>
+                  <div className="relative rounded-lg">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#666666]">
+                      <Lock className="w-4 h-4" />
+                    </div>
+                    <input
+                      type={showExaminerPassword ? 'text' : 'password'}
+                      value={examinerPassword}
+                      onChange={(e) => setExaminerPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className="block w-full pl-10 pr-10 py-2.5 bg-[#FFFFFF] border border-[#E5E5E5] rounded-xl text-xs text-[#171717] placeholder-[#666666] focus:border-[#6D001A] focus:ring-1 focus:ring-[#6D001A] transition-all"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full flex items-center justify-center space-x-2 py-3 px-4 rounded-xl text-xs font-semibold text-white bg-[#6D001A] hover:bg-[#850020] border border-[#6D001A] shadow-xs hover:shadow-md transition-all disabled:opacity-50 cursor-pointer"
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin text-white" />
+                        <span>Verifying Examiner Credentials...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Enter Examiner Portal</span>
                         <ArrowRight className="w-4 h-4 text-[#F8E9ED]" />
                       </>
                     )}
